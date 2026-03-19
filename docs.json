@@ -1,0 +1,345 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "almond",
+  "name": "Salsa as a Service",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "favicon": "/favicon.svg",
+  "icons": {
+    "library": "lucide"
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "versions": [
+          {
+            "version": "v2.0",
+            "default": true,
+            "tag": "Latest",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Get Started",
+                    "icon": "rocket",
+                    "pages": ["v2/index", "v2/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "v2/guide/integrations",
+                      "v2/guide/inventory",
+                      "v2/guide/quality",
+                      "v2/guide/analytics",
+                      "v2/guide/troubleshooting"
+                    ]
+                  }, 
+                  {
+                    "group": "Avanced",
+                    "icon": "graduation-cap",
+                    "pages": [
+                      "v2/guide/advanced-usage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "API reference",
+                "groups": [
+                  {
+                    "group": "API reference",
+                    "icon": "code",
+                    "pages": ["v2/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Pricing",
+                "groups": [
+                  {
+                    "group": "Pricing",
+                    "icon": "dollar-sign",
+                    "pages": ["v2/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "Changelog",
+                "groups": [
+                  {
+                    "group": "Changelog",
+                    "icon": "calendar",
+                    "pages": ["v2/changelog"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "version": "v1.0",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Get Started",
+                    "pages": ["v1/index", "v1/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "v1/guide/integrations",
+                      "v1/guide/inventory",
+                      "v1/guide/quality",
+                      "v1/guide/analytics",
+                      "v1/guide/troubleshooting"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "API reference",
+                "groups": [
+                  {
+                    "group": "API reference",
+                    "icon": "code",
+                    "pages": ["v1/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Pricing",
+                "groups": [
+                  {
+                    "group": "Pricing",
+                    "icon": "dollar-sign",
+                    "pages": ["v1/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "Changelog",
+                "groups": [
+                  {
+                    "group": "Changelog",
+                    "icon": "calendar",
+                    "pages": ["v1/changelog"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "fr",
+        "versions": [
+          {
+            "version": "v2.0",
+            "default": true,
+            "tag": "Dernière",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Prise en main",
+                    "icon": "rocket",
+                    "pages": ["fr/v2/index", "fr/v2/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "fr/v2/guide/integrations",
+                      "fr/v2/guide/inventory",
+                      "fr/v2/guide/quality",
+                      "fr/v2/guide/analytics",
+                      "fr/v2/guide/troubleshooting"
+                    ]
+                  },
+                  {
+                    "group": "Utilisation avancée",
+                    "icon": "graduation-cap",
+                    "pages": [
+                      "fr/v2/guide/advanced-usage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "Référence de l’API",
+                "groups": [
+                  {
+                    "group": "Référence de l’API",
+                    "icon": "code",
+                    "pages": ["fr/v2/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Tarifs",
+                "groups": [
+                  {
+                    "group": "Tarifs",
+                    "icon": "dollar-sign",
+                    "pages": ["fr/v2/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "journal des modifications",
+                "groups": [
+                  {
+                    "group": "journal des modifications",
+                    "icon": "calendar",
+                    "pages": ["fr/v2/changelog"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "version": "v1.0",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Prise en main",
+                    "icon": "rocket",
+                    "pages": ["fr/v1/index", "fr/v1/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "fr/v1/guide/integrations",
+                      "fr/v1/guide/inventory",
+                      "fr/v1/guide/quality",
+                      "fr/v1/guide/analytics",
+                      "fr/v1/guide/troubleshooting"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "Référence de l’API",
+                "groups": [
+                  {
+                    "group": "Référence de l’API",
+                    "icon": "code",
+                    "pages": ["fr/v1/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Tarifs",
+                "groups": [
+                  {
+                    "group": "Tarifs",
+                    "icon": "dollar-sign",
+                    "pages": ["fr/v1/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "journal des modifications",
+                "groups": [
+                  {
+                    "group": "journal des modifications",
+                    "icon": "calendar",
+                    "pages": ["fr/v1/changelog"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@salsaasaservice.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://dashboard.salsaasaservice.com"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/salsaasaservice",
+      "github": "https://github.com/salsaasaservice",
+      "linkedin": "https://linkedin.com/company/salsaasaservice"
+    }
+  }
+}

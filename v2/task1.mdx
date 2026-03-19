@@ -1,0 +1,445 @@
+---
+title: 'Navigation Architecture'
+sidebarTitle: 'Task 1'
+description: 'This document explains how I structured the documentation and the reasoning behind it.'
+---
+
+The main goal was to make it easy for different types of users to find what they need quickly, without feeling overwhelmed.
+
+## Submission
+
+Links to the full implementation and this specific submission:
+
+<Columns cols={2}>
+  <Card title="Project Repository">Link to the repository</Card>
+  <Card title="Commit">Link to the commit</Card>
+</Columns>
+
+## Goals
+
+While designing the navigation, I focused on a few key things:
+
+- Help users understand where to start.
+
+- Support different types of users (beginners, experienced users, developers).
+
+- Keep the interface clean and easy to scan.
+
+- Make sure the structure works as the product grows.
+
+## Theme & Layout Decisions
+
+### Layout overview
+
+<Frame>
+  <img src="/images/en/documentation-architecture.jpg" alt="Layout Overview" />
+</Frame>
+
+<Steps>
+  <Step title="Version visibility">
+    The version selector is placed near the logo, so users can immediately see
+    which version they are viewing and switch easily.
+  </Step>
+  <Step title="Grouped settings">
+    Language and theme options are placed together, which keeps all site-level
+    settings in one place.
+  </Step>
+  <Step title="Search in sidebar">
+    Moving search to the sidebar reduces clutter in the top navigation and
+    allows the navbar to focus only on key sections.
+  </Step>
+</Steps>
+
+Overall, this helped create a cleaner layout and made important actions easier to find.
+
+## Navigation Structure
+
+I used tabs to separate different types of content based on how users think and what they are trying to do.
+
+### Documentation
+
+This is where users start.
+
+- Overview
+- Getting Started
+
+This section is focused on helping someone who is new to the product.
+Instead of mixing everything together, I kept this simple so users can onboard without confusion.
+
+### Guides
+
+The [Guides](guide) section is structured based on how users actually use the product, not just a list of features.
+
+The order follows a natural flow:
+
+- **Integrations** : Users first connect the product with their system
+- **Inventory Management** : Then they start managing their core data
+- **Quality Control** : Next, they define rules and ensure everything works correctly
+- **Analytics & Reporting** : After using the system, they look for insights
+- **Troubleshooting** : Finally, when something breaks, they come here
+
+### Advanced Usage
+
+[Advanced](guide/advanced-usage) content is separated into its own group.
+
+This avoids overwhelming new users while still giving power users a clear place to explore deeper functionality.
+
+## API Reference
+
+- The [API section](api-reference) is designed for developers and is kept separate intentionally.
+
+- Developers think in terms of endpoints, not workflows
+
+- Mixing API content with guides would make things harder to navigate
+
+- Keeping it separate reduces cognitive load for non-technical users
+
+## Pricing & Changelog
+
+- [Pricing](pricing) gives users quick access to plan information
+- [Changelog](changelog) helps users stay updated with new features and changes
+
+## Dashboard (CTA)
+
+- A direct link to the dashboard allows users to quickly move from documentation to actually using the product.
+
+## User Journeys
+
+Different users interact with documentation differently, so I designed the structure to support that:
+
+- **First-time users**
+  → Start from Documentation (overview + getting started)
+
+- **Returning users**
+  → Go directly to Guides or specific sections
+
+- **Developers**
+  → Jump straight to API Reference
+
+This helps each user type reach their goal faster.
+
+## Scalability & Future Growth
+
+The structure is designed to grow with the product:
+
+- **New versions (v3, v4)** : Can reuse the same structure without redesign
+
+- **Guides can expand** : Can be split into more groups as content increases
+
+- **API can scale** : Can be expanded into multiple endpoints or sections
+
+- **New sections can be added easily** : Like migration guides or best practices
+
+Keeping the structure consistent makes it easier to maintain over time.
+
+## Trade-offs
+
+A few trade-offs I considered:
+
+- **More tabs vs simplicity** :
+  More tabs improve clarity, but too many can feel overwhelming
+  I kept only the most important sections
+
+- **Separating content vs keeping everything together** :
+  Splitting Documentation and Guides adds structure, but increases navigation depth
+  I chose separation to improve clarity
+
+## Updated docs.json
+
+Below is a simplified view of the updated navigation structure highlighting the key changes:
+
+```json
+{
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "versions": [
+          {
+            "version": "v2.0",
+            "default": true,
+            "tag": "Latest",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Get Started",
+                    "icon": "rocket",
+                    "pages": ["v2/index", "v2/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "v2/guide/integrations",
+                      "v2/guide/inventory",
+                      "v2/guide/quality",
+                      "v2/guide/analytics",
+                      "v2/guide/troubleshooting"
+                    ]
+                  },
+                  {
+                    "group": "Avanced",
+                    "icon": "graduation-cap",
+                    "pages": ["v2/guide/advanced-usage"]
+                  }
+                ]
+              },
+              {
+                "tab": "API reference",
+                "groups": [
+                  {
+                    "group": "API reference",
+                    "icon": "code",
+                    "pages": ["v2/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Pricing",
+                "groups": [
+                  {
+                    "group": "Pricing",
+                    "icon": "dollar-sign",
+                    "pages": ["v2/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "Changelog",
+                "groups": [
+                  {
+                    "group": "Changelog",
+                    "icon": "calendar",
+                    "pages": ["v2/changelog"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "version": "v1.0",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Get Started",
+                    "pages": ["v1/index", "v1/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "v1/guide/integrations",
+                      "v1/guide/inventory",
+                      "v1/guide/quality",
+                      "v1/guide/analytics",
+                      "v1/guide/troubleshooting"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "API reference",
+                "groups": [
+                  {
+                    "group": "API reference",
+                    "icon": "code",
+                    "pages": ["v1/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Pricing",
+                "groups": [
+                  {
+                    "group": "Pricing",
+                    "icon": "dollar-sign",
+                    "pages": ["v1/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "Changelog",
+                "groups": [
+                  {
+                    "group": "Changelog",
+                    "icon": "calendar",
+                    "pages": ["v1/changelog"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "fr",
+        "versions": [
+          {
+            "version": "v2.0",
+            "default": true,
+            "tag": "Dernière",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Prise en main",
+                    "icon": "rocket",
+                    "pages": ["fr/v2/index", "fr/v2/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "fr/v2/guide/integrations",
+                      "fr/v2/guide/inventory",
+                      "fr/v2/guide/quality",
+                      "fr/v2/guide/analytics",
+                      "fr/v2/guide/troubleshooting"
+                    ]
+                  },
+                  {
+                    "group": "Utilisation avancée",
+                    "icon": "graduation-cap",
+                    "pages": ["fr/v2/guide/advanced-usage"]
+                  }
+                ]
+              },
+              {
+                "tab": "Référence de l’API",
+                "groups": [
+                  {
+                    "group": "Référence de l’API",
+                    "icon": "code",
+                    "pages": ["fr/v2/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Tarifs",
+                "groups": [
+                  {
+                    "group": "Tarifs",
+                    "icon": "dollar-sign",
+                    "pages": ["fr/v2/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "journal des modifications",
+                "groups": [
+                  {
+                    "group": "journal des modifications",
+                    "icon": "calendar",
+                    "pages": ["fr/v2/changelog"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "version": "v1.0",
+            "tabs": [
+              {
+                "tab": "Documentation",
+                "groups": [
+                  {
+                    "group": "Prise en main",
+                    "icon": "rocket",
+                    "pages": ["fr/v1/index", "fr/v1/getting-started"]
+                  },
+                  {
+                    "group": "Documentation Architecture",
+                    "icon": "layers",
+                    "pages": ["v2/task1"]
+                  }
+                ]
+              },
+              {
+                "tab": "Guides",
+                "groups": [
+                  {
+                    "group": "Guides",
+                    "icon": "book-open",
+                    "pages": [
+                      "fr/v1/guide/integrations",
+                      "fr/v1/guide/inventory",
+                      "fr/v1/guide/quality",
+                      "fr/v1/guide/analytics",
+                      "fr/v1/guide/troubleshooting"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "Référence de l’API",
+                "groups": [
+                  {
+                    "group": "Référence de l’API",
+                    "icon": "code",
+                    "pages": ["fr/v1/api-reference"]
+                  }
+                ]
+              },
+              {
+                "tab": "Tarifs",
+                "groups": [
+                  {
+                    "group": "Tarifs",
+                    "icon": "dollar-sign",
+                    "pages": ["fr/v1/pricing"]
+                  }
+                ]
+              },
+              {
+                "tab": "journal des modifications",
+                "groups": [
+                  {
+                    "group": "journal des modifications",
+                    "icon": "calendar",
+                    "pages": ["fr/v1/changelog"]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
