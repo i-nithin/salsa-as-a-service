@@ -1,339 +1,493 @@
 ---
-title: "Troubleshooting - v2.0"
-description: "Common issues and solutions for Salsa as a Service v2.0"
+title: 'Troubleshooting'
+description: 'Common issues and solutions for Salsa as a Service v2.0'
 ---
-
-# Troubleshooting Guide - v2.0
 
 This guide helps you resolve common issues with Salsa as a Service v2.0, including AI forecasting and IoT sensor problems. If you can't find a solution here, our support team is ready to help.
 
+---
+
 ## Quick Diagnostics
 
-Before diving into specific issues, run these quick checks:
+<Info>
+  Before diving into specific issues, run these quick checks to identify common
+  problems.
+</Info>
 
+<Steps>
+  <Step title="Check System Status" >
+    Visit our [status page](https://status.salsaasaservice.com) to see if there are any ongoing service issues.
+  </Step>
 
-1. **Check System Status**
-   Visit our [status page](https://status.salsaasaservice.com) to see if there are any ongoing service issues.
+<Step title="Verify Internet Connection">
+  Ensure you have a stable internet connection and can access other websites.
+</Step>
 
-2. **Verify Internet Connection**
-   Ensure you have a stable internet connection and can access other websites.
+<Step title="Clear Browser Cache">
+  Clear your browser cache and cookies, then try logging in again.
+</Step>
 
-3. **Clear Browser Cache**
-   Clear your browser cache and cookies, then try logging in again.
+  <Step title="Check Browser Compatibility">
+    Ensure you're using a supported browser (Chrome, Firefox, Safari, Edge).
+  </Step>
+</Steps>
 
-4. **Check Browser Compatibility**
-   Ensure you're using a supported browser (Chrome, Firefox, Safari, Edge).
-
-
+---
 
 ## Common Issues
 
-### Login and Authentication
-
-
-**[Can't Log In](#login-issues)**  
-Troubleshoot login issues and password problems.
-
-**[Two-Factor Authentication](#two-factor-auth)**  
-Issues with 2FA setup and authentication codes.
-
-**[Account Locked](#account-locked)**  
-Resolve account lockouts and security issues.
-
-
-
-#### Login Issues 
-
-**Problem**: Unable to log into your account
-
-**Solutions:**
-
-
-1. **Verify Credentials**
-   Double-check your email address and password. Ensure Caps Lock is off.
-
-2. **Reset Password**
-   Use the "Forgot Password" link on the login page to reset your password.
-
-3. **Check Email**
-   Look for account verification emails in your spam folder.
-
-4. **Contact Support**
-   If the issue persists, contact support with your account email address.
-
-
-
-> **Warning:**
-**Security Note**: Never share your password with anyone. Our support team will never ask for your password.
-
-
-#### Two-Factor Authentication 
-
-**Problem**: Issues with 2FA codes or setup
-
-**Solutions:**
-
-1. **Code Not Working**: Ensure your device's time is synchronized
-2. **Lost Device**: Use backup codes or contact support
-3. **App Issues**: Try a different authenticator app (Google Authenticator, Authy)
-4. **Setup Problems**: Follow our [2FA setup guide](/guides/two-factor-auth)
-
-### Data Synchronization
-
-#### POS Integration Issues
-
-**Problem**: POS data not syncing with Salsa as a Service
-
-
-#### Square
-
-1. **Check Square Connection**
-   Verify the Square integration is still connected in your dashboard.
-
-2. **Reauthorize Integration**
-   Disconnect and reconnect your Square account.
-
-3. **Check API Permissions**
-   Ensure Square API permissions include inventory management.
-
-#### Toast
-
-1. **Verify Toast API Key**
-   Check that your Toast API credentials are valid and not expired.
-
-2. **Check Menu Mapping**
-   Ensure salsa menu items are properly mapped to inventory items.
-
-#### Clover
-
-1. **Update Clover App**
-   Ensure the Salsa as a Service app is updated in your Clover dashboard.
-
-2. **Check Permissions**
-   Verify the app has necessary permissions for data access.
-
-#### General
-
-1. **Check Network Connection**
-   Ensure stable internet connection for both systems.
-
-2. **Review Sync Logs**
-   Check the integration logs for error messages.
-
-3. **Test Manual Sync**
-   Try manually triggering a data sync from your dashboard.
-
-
-
-#### Inventory Sync Problems
-
-**Problem**: Inventory levels not updating correctly
-
-**Common Causes:**
-- Network connectivity issues
-- API rate limiting
-- Incorrect unit conversions
-- Data validation errors
-
-**Solutions:**
-
-
-1. **Check Sync Status**
-   Navigate to **Settings > Integrations** and check the sync status.
-
-2. **Manual Sync**
-   Try manually syncing inventory data from the integrations page.
-
-3. **Review Error Logs**
-   Check the error logs for specific sync failures.
-
-4. **Contact Support**
-   If issues persist, contact support with your sync logs.
-
-
-
-### Production Issues
-
-#### Quality Control Problems
-
-**Problem**: Quality scores not recording correctly
-
-**Solutions:**
-
-1. **Check Device Calibration**: Ensure quality testing devices are properly calibrated
-2. **Review Testing Procedures**: Verify staff are following correct testing protocols
-3. **Update Software**: Ensure the mobile app is updated to the latest version
-4. **Check Permissions**: Verify staff have proper permissions for quality testing
-
-#### Batch Tracking Issues
-
-**Problem**: Production batches not tracking properly
-
-> **Note:**
-**Batch Requirements**: Each batch must have a unique batch number and valid recipe assignment.
-
-
-**Troubleshooting Steps:**
-
-
-1. **Verify Batch Data**
-   Check that all required batch information is entered correctly.
-
-2. **Check Recipe Assignment**
-   Ensure the batch is assigned to a valid recipe.
-
-3. **Review Staff Permissions**
-   Verify the assigned chef has proper permissions for batch management.
-
-
-
-### Mobile App Issues
-
-#### App Crashes
-
-**Problem**: Mobile app crashes or freezes
-
-**Solutions:**
-
-
-1. **Update App**
-   Ensure you're running the latest version of the Salsa as a Service mobile app.
-
-2. **Restart App**
-   Force close the app and restart it.
-
-3. **Clear App Data**
-   Clear app cache and data (you'll need to log in again).
-
-4. **Reinstall App**
-   Uninstall and reinstall the app from your device's app store.
-
-
-
-#### Offline Mode Issues
-
-**Problem**: App not working in offline mode
-
-**Solutions:**
-
-1. **Check Offline Data**: Ensure critical data is downloaded for offline use
-2. **Sync Before Going Offline**: Manually sync data before losing internet connection
-3. **Check Storage Space**: Ensure sufficient device storage for offline data
-4. **Update App**: Use the latest app version with improved offline capabilities
-
-### Performance Issues
-
-#### Slow Loading Times
-
-**Problem**: Dashboard or app loading slowly
-
-**Solutions:**
-
-
-**[Browser Issues](#browser-performance)**  
-Clear cache, disable extensions, try different browser.
-
-**[Network Issues](#network-performance)**  
-Check internet speed, try different network.
-
-**[Data Issues](#data-performance)**  
-Reduce data load, optimize queries.
-
-
-
-#### Browser Performance 
-
-
-1. **Clear Browser Cache**
-   Clear cookies, cache, and browsing data.
-
-2. **Disable Extensions**
-   Temporarily disable browser extensions to identify conflicts.
-
-3. **Try Different Browser**
-   Test with a different browser to isolate the issue.
-
-4. **Update Browser**
-   Ensure you're using the latest browser version.
-
-
+<Tabs>
+  <Tab title="Login & Auth" icon="lock">
+    ### Login and Authentication
+    
+    <AccordionGroup>
+      <Accordion title="Can't Log In" icon="user-x">
+        **Problem**: Unable to log into your account
+        
+        **Solutions:**
+        
+        <Steps titleSize="p">
+          <Step title="Verify Credentials">
+            Double-check your email address and password. Ensure Caps Lock is off.
+          </Step>
+          
+          <Step title="Reset Password">
+            Use the "Forgot Password" link on the login page to reset your password.
+          </Step>
+          
+          <Step title="Check Email">
+            Look for account verification emails in your spam folder.
+          </Step>
+          
+          <Step title="Contact Support">
+            If the issue persists, contact support with your account email address.
+          </Step>
+        </Steps>
+        
+        <Warning>
+        **Security Note**: Never share your password with anyone. Our support team will never ask for your password.
+        </Warning>
+      </Accordion>
+      
+      <Accordion title="Two-Factor Authentication Issues" icon="shield">
+        **Problem**: Issues with 2FA codes or setup
+        
+        **Solutions:**
+        
+        1. **Code Not Working**: Ensure your device's time is synchronized
+        2. **Lost Device**: Use backup codes or contact support
+        3. **App Issues**: Try a different authenticator app (Google Authenticator, Authy)
+        4. **Setup Problems**: Follow our [2FA setup guide](/guides/two-factor-auth)
+      </Accordion>
+      
+      <Accordion title="Account Locked" icon="lock">
+        **Problem**: Account locked due to security issues
+        
+        **Solutions:**
+        
+        <Tip>
+        Account lockouts typically occur after 5 failed login attempts. Wait 15 minutes or use the password reset link to unlock immediately.
+        </Tip>
+        
+        - Check your email for account lockout notifications
+        - Use the "Forgot Password" link to reset and unlock
+        - Contact support if you suspect unauthorized access
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Data Sync" icon="refresh-cw">
+    ### Data Synchronization
+    
+    <AccordionGroup>
+      <Accordion title="POS Integration Issues" icon="computer">
+        **Problem**: POS data not syncing with Salsa as a Service
+        
+        <Tabs>
+          <Tab title="Square">
+            <Steps titleSize="p">
+              <Step title="Check Square Connection">
+                Verify the Square integration is still connected in your dashboard.
+              </Step>
+              
+              <Step title="Reauthorize Integration">
+                Disconnect and reconnect your Square account.
+              </Step>
+              
+              <Step title="Check API Permissions">
+                Ensure Square API permissions include inventory management.
+              </Step>
+            </Steps>
+          </Tab>
+          
+          <Tab title="Toast">
+            <Steps titleSize="p">
+              <Step title="Verify Toast API Key">
+                Check that your Toast API credentials are valid and not expired.
+              </Step>
+              
+              <Step title="Check Menu Mapping">
+                Ensure salsa menu items are properly mapped to inventory items.
+              </Step>
+            </Steps>
+          </Tab>
+          
+          <Tab title="Clover">
+            <Steps titleSize="p">
+              <Step title="Update Clover App">
+                Ensure the Salsa as a Service app is updated in your Clover dashboard.
+              </Step>
+              
+              <Step title="Check Permissions">
+                Verify the app has necessary permissions for data access.
+              </Step>
+            </Steps>
+          </Tab>
+          
+          <Tab title="General">
+            <Steps titleSize="p">
+              <Step title="Check Network Connection">
+                Ensure stable internet connection for both systems.
+              </Step>
+              
+              <Step title="Review Sync Logs">
+                Check the integration logs for error messages.
+              </Step>
+              
+              <Step title="Test Manual Sync">
+                Try manually triggering a data sync from your dashboard.
+              </Step>
+            </Steps>
+          </Tab>
+        </Tabs>
+      </Accordion>
+      
+      <Accordion title="Inventory Sync Problems" icon="package">
+        **Problem**: Inventory levels not updating correctly
+        
+        **Common Causes:**
+        
+        - Network connectivity issues
+        - API rate limiting
+        - Incorrect unit conversions
+        - Data validation errors
+        
+        **Solutions:**
+        
+        <Steps titleSize="p">
+          <Step title="Check Sync Status">
+            Navigate to **Settings > Integrations** and check the sync status.
+          </Step>
+          
+          <Step title="Manual Sync">
+            Try manually syncing inventory data from the integrations page.
+          </Step>
+          
+          <Step title="Review Error Logs">
+            Check the error logs for specific sync failures.
+          </Step>
+          
+          <Step title="Contact Support">
+            If issues persist, contact support with your sync logs.
+          </Step>
+        </Steps>
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Production" icon="factory">
+    ### Production Issues
+    
+    <AccordionGroup>
+      <Accordion title="Quality Control Problems" icon="badge-check">
+        **Problem**: Quality scores not recording correctly
+        
+        **Solutions:**
+        
+        1. **Check Device Calibration**: Ensure quality testing devices are properly calibrated
+        2. **Review Testing Procedures**: Verify staff are following correct testing protocols
+        3. **Update Software**: Ensure the mobile app is updated to the latest version
+        4. **Check Permissions**: Verify staff have proper permissions for quality testing
+      </Accordion>
+      
+      <Accordion title="Batch Tracking Issues" icon="clipboard-list">
+        **Problem**: Production batches not tracking properly
+        
+        <Note>
+        **Batch Requirements**: Each batch must have a unique batch number and valid recipe assignment.
+        </Note>
+        
+        **Troubleshooting Steps:**
+        
+        <Steps titleSize="p">
+          <Step title="Verify Batch Data">
+            Check that all required batch information is entered correctly.
+          </Step>
+          
+          <Step title="Check Recipe Assignment">
+            Ensure the batch is assigned to a valid recipe.
+          </Step>
+          
+          <Step title="Review Staff Permissions">
+            Verify the assigned chef has proper permissions for batch management.
+          </Step>
+        </Steps>
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Mobile App" icon="smartphone">
+    ### Mobile App Issues
+    
+    <AccordionGroup>
+      <Accordion title="App Crashes" icon="triangle-alert">
+        **Problem**: Mobile app crashes or freezes
+        
+        **Solutions:**
+        
+        <Steps titleSize="p">
+          <Step title="Update App">
+            Ensure you're running the latest version of the Salsa as a Service mobile app.
+          </Step>
+          
+          <Step title="Restart App">
+            Force close the app and restart it.
+          </Step>
+          
+          <Step title="Clear App Data">
+            Clear app cache and data (you'll need to log in again).
+          </Step>
+          
+          <Step title="Reinstall App">
+            Uninstall and reinstall the app from your device's app store.
+          </Step>
+        </Steps>
+      </Accordion>
+      
+      <Accordion title="Offline Mode Issues" icon="wifi-off">
+        **Problem**: App not working in offline mode
+        
+        **Solutions:**
+        
+        1. **Check Offline Data**: Ensure critical data is downloaded for offline use
+        2. **Sync Before Going Offline**: Manually sync data before losing internet connection
+        3. **Check Storage Space**: Ensure sufficient device storage for offline data
+        4. **Update App**: Use the latest app version with improved offline capabilities
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Performance" icon="zap">
+    ### Performance Issues
+    
+    <AccordionGroup>
+      <Accordion title="Slow Loading Times" icon="clock">
+        **Problem**: Dashboard or app loading slowly
+        
+        **Solutions:**
+        
+        <Tabs>
+          <Tab title="Browser Issues">
+            <Steps titleSize="p">
+              <Step title="Clear Browser Cache">
+                Clear cookies, cache, and browsing data.
+              </Step>
+              
+              <Step title="Disable Extensions">
+                Temporarily disable browser extensions to identify conflicts.
+              </Step>
+              
+              <Step title="Try Different Browser">
+                Test with a different browser to isolate the issue.
+              </Step>
+              
+              <Step title="Update Browser">
+                Ensure you're using the latest browser version.
+              </Step>
+            </Steps>
+          </Tab>
+          
+          <Tab title="Network Issues">
+            - Check your internet connection speed
+            - Try connecting to a different network
+            - Disable VPN if applicable
+            - Contact your ISP if issues persist
+          </Tab>
+          
+          <Tab title="Data Issues">
+            - Reduce date range for reports
+            - Use filters to limit data load
+            - Archive old production batches
+            - Contact support for query optimization
+          </Tab>
+        </Tabs>
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
+
+---
 
 ## Advanced Troubleshooting
 
-### API Integration Issues
+<Tabs>
+  <Tab title="API Issues" icon="code">
+    ### API Integration Issues
+    
+    <AccordionGroup>
+      <Accordion title="Authentication Errors" icon="key">
+        **Problem**: API requests returning 401 Unauthorized
+        
+        **Solutions:**
+        
+        1. **Check API Key**: Verify the API key is correct and not expired
+        2. **Check Permissions**: Ensure the API key has necessary permissions
+        3. **Check Rate Limits**: Verify you haven't exceeded rate limits
+        4. **Check Request Format**: Ensure requests are properly formatted
+        
+        <Tip>
+        API keys can be regenerated from your dashboard under **Settings > API Keys**. Remember to update all integrations with the new key.
+        </Tip>
+      </Accordion>
+      
+      <Accordion title="Data Format Issues" icon="file-code">
+        **Problem**: API requests failing due to data format errors
+        
+        **Common Issues:**
+        
+        - Incorrect date formats
+        - Invalid data types
+        - Missing required fields
+        - Invalid JSON syntax
+        
+        **Solutions:**
+        
+        <CodeGroup>
+        
+        ```javascript JavaScript
+        // Example: Proper API request format
+        const requestData = {
+          name: 'House Salsa',
+          category: 'salsa',
+          batch_size: 5.0, // Use numbers, not strings
+          production_date: '2024-01-15T08:00:00Z', // ISO 8601 format
+          ingredients: [
+            {
+              ingredient_id: 'ing_123',
+              quantity: 2.0,
+              unit: 'lbs',
+            },
+          ],
+        };
+        ```
+        
+        ```python Python
+        # Example: Proper API request format
+        request_data = {
+            'name': 'House Salsa',
+            'category': 'salsa',
+            'batch_size': 5.0,  # Use numbers, not strings
+            'production_date': '2024-01-15T08:00:00Z',  # ISO 8601 format
+            'ingredients': [
+                {
+                    'ingredient_id': 'ing_123',
+                    'quantity': 2.0,
+                    'unit': 'lbs',
+                },
+            ],
+        }
+        ```
+        
+        ```json JSON
+        {
+          "name": "House Salsa",
+          "category": "salsa",
+          "batch_size": 5.0,
+          "production_date": "2024-01-15T08:00:00Z",
+          "ingredients": [
+            {
+              "ingredient_id": "ing_123",
+              "quantity": 2.0,
+              "unit": "lbs"
+            }
+          ]
+        }
+        ```
+        
+        </CodeGroup>
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Database Issues" icon="database">
+    ### Database Issues
+    
+    <AccordionGroup>
+      <Accordion title="Data Inconsistencies" icon="alert-circle">
+        **Problem**: Data not matching between systems
+        
+        **Solutions:**
+        
+        <Steps titleSize="p">
+          <Step title="Check Sync Logs">
+            Review integration logs for sync errors.
+          </Step>
+          
+          <Step title="Manual Data Verification">
+            Compare data between systems manually.
+          </Step>
+          
+          <Step title="Reset Integration">
+            Disconnect and reconnect integrations.
+          </Step>
+          
+          <Step title="Contact Support">
+            Provide specific examples of data inconsistencies.
+          </Step>
+        </Steps>
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
 
-#### Authentication Errors
-
-**Problem**: API requests returning 401 Unauthorized
-
-**Solutions:**
-
-1. **Check API Key**: Verify the API key is correct and not expired
-2. **Check Permissions**: Ensure the API key has necessary permissions
-3. **Check Rate Limits**: Verify you haven't exceeded rate limits
-4. **Check Request Format**: Ensure requests are properly formatted
-
-#### Data Format Issues
-
-**Problem**: API requests failing due to data format errors
-
-**Common Issues:**
-- Incorrect date formats
-- Invalid data types
-- Missing required fields
-- Invalid JSON syntax
-
-**Solutions:**
-
-```javascript
-// Example: Proper API request format
-const requestData = {
-  name: "House Salsa",
-  category: "salsa",
-  batch_size: 5.0,  // Use numbers, not strings
-  production_date: "2024-01-15T08:00:00Z",  // ISO 8601 format
-  ingredients: [
-    {
-      ingredient_id: "ing_123",
-      quantity: 2.0,
-      unit: "lbs"
-    }
-  ]
-};
-```
-
-### Database Issues
-
-#### Data Inconsistencies
-
-**Problem**: Data not matching between systems
-
-**Solutions:**
-
-1. **Check Sync Logs**: Review integration logs for sync errors
-2. **Manual Data Verification**: Compare data between systems manually
-3. **Reset Integration**: Disconnect and reconnect integrations
-4. **Contact Support**: Provide specific examples of data inconsistencies
+---
 
 ## Getting Help
 
-### Self-Service Resources
+<CardGroup cols={3}>
+  <Card
+    title="Knowledge Base"
+    icon="book-open"
+    href="https://help.salsaasaservice.com"
+  >
+    Search our comprehensive knowledge base for solutions
+  </Card>
+  <Card
+    title="Video Tutorials"
+    icon="video"
+    href="https://salsaasaservice.com/tutorials"
+  >
+    Watch step-by-step video guides for common tasks
+  </Card>
+  <Card
+    title="Community Forum"
+    icon="users"
+    href="https://community.salsaasaservice.com"
+  >
+    Get help from other users and share solutions
+  </Card>
+</CardGroup>
 
-
-**[Knowledge Base](https://help.salsaasaservice.com)**  
-Search our comprehensive knowledge base for solutions.
-
-**[Video Tutorials](https://salsaasaservice.com/tutorials)**  
-Watch step-by-step video guides for common tasks.
-
-**[Community Forum](https://community.salsaasaservice.com)**  
-Get help from other users and share solutions.
-
-
+---
 
 ### Contact Support
 
-When contacting support, please include:
+<Info>
+  When contacting support, please include the following information to help us
+  resolve your issue quickly.
+</Info>
+
+<Accordion title="What to Include in Your Support Request" icon="clipboard-list">
 
 1. **Account Information**: Your account email and restaurant name
 2. **Issue Description**: Detailed description of the problem
@@ -342,25 +496,55 @@ When contacting support, please include:
 5. **Screenshots**: Screenshots of the issue (if applicable)
 6. **Browser/Device Info**: Browser version and device information
 
-**Support Channels:**
+</Accordion>
 
-- 📧 **Email**: support@salsaasaservice.com
-- 💬 **Live Chat**: Available in your dashboard
-- 📞 **Phone**: 1-800-SALSA-HELP (Mon-Fri, 9 AM - 6 PM EST)
-- 🎫 **Support Ticket**: Create a ticket in your dashboard
+---
 
-> **Note:**
-**Response Times**: We typically respond to support requests within 2-4 hours during business hours.
+## Support Channels
 
+<CardGroup cols={2}>
+  <Card title="Email Support" icon="mail">
+    **support@salsaasaservice.com**
+  </Card>
+
+<Card title="Live Chat" icon="message-circle">
+  **Available in your dashboard**
+</Card>
+
+<Card title="Phone Support" icon="phone">
+  **1-800-SALSA-HELP** Monday-Friday, 9 AM - 6 PM EST
+</Card>
+
+  <Card title="Support Ticket" icon="ticket">
+    **Create a ticket in your dashboard**
+  </Card>
+</CardGroup>
+
+<Note>
+  **Response Times**: We typically respond to support requests within 2-4 hours
+  during business hours.
+</Note>
+
+---
 
 ### Emergency Support
 
-For critical issues affecting your restaurant operations:
+For critical issues affecting your restaurant operations, use our emergency
+support channels.
 
-- 🚨 **Emergency Hotline**: 1-800-SALSA-911
-- 📱 **Text Support**: Text "HELP" to SALSA-911
-- 💬 **Priority Chat**: Available for Enterprise customers
+<CardGroup cols={2}>
+  <Card title="Emergency Hotline" icon="phone" color="#ef4444">
+    **1-800-SALSA-911**
+  </Card>
+  <Card title="Text Support" icon="message-square" color="#ef4444">
+    Text **"HELP"** to **SALSA-911**
+  </Card>
+  <Card title="Priority Chat" icon="headset" color="#8b5cf6">
+    Available 24/7 for Enterprise customers
+  </Card>
+</CardGroup>
 
-> **Warning:**
-**Emergency Support**: Available 24/7 for Enterprise customers. Standard support hours apply for other plans.
-
+<Warning>
+  **Emergency Support**: Available 24/7 for Enterprise customers. Standard
+  support hours apply for other plans.
+</Warning>

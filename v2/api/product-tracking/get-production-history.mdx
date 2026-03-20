@@ -1,0 +1,305 @@
+---
+title: 'Get Production History'
+api: 'GET /production/batches'
+description: 'Retrieve production batch history with filtering'
+---
+
+Retrieve historical production data with comprehensive filtering options by date range, recipe, chef, status, and quality metrics.
+
+## Query Parameters
+
+<ParamField query="page" type="integer" default="1">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="50">
+  Number of items per page (max: 100)
+</ParamField>
+
+<ParamField query="start_date" type="string">
+  Filter batches from this date (ISO 8601) Example: `2024-01-01T00:00:00Z`
+</ParamField>
+
+<ParamField query="end_date" type="string">
+  Filter batches until this date (ISO 8601) Example: `2024-01-31T23:59:59Z`
+</ParamField>
+
+<ParamField query="recipe_id" type="string">
+  Filter by specific recipe
+</ParamField>
+
+<ParamField query="chef_id" type="string">
+  Filter by assigned chef
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by batch status **Options:** `in_progress`, `completed`, `cancelled`
+</ParamField>
+
+<ParamField query="min_quality_score" type="number">
+  Only return batches with quality score greater than or equal to this value
+  (0-10 scale)
+</ParamField>
+
+<ParamField query="max_quality_score" type="number">
+  Only return batches with quality score less than or equal to this value (0-10
+  scale)
+</ParamField>
+
+<ParamField query="sort_by" type="string" default="started_at">
+  Sort field **Options:** `started_at`, `completed_at`, `quality_score`,
+  `yield_percentage`, `batch_number`
+</ParamField>
+
+<ParamField query="sort_order" type="string" default="desc">
+  Sort direction **Options:** `asc`, `desc`
+</ParamField>
+
+## Response
+
+<ResponseField name="data" type="array">
+  Array of batch objects
+  <Expandable title="Batch Object">
+    <ResponseField name="id" type="string">
+      Unique batch identifier
+    </ResponseField>
+
+    <ResponseField name="batch_number" type="string">
+      Batch tracking number
+    </ResponseField>
+
+    <ResponseField name="recipe_id" type="string">
+      Recipe identifier
+    </ResponseField>
+
+    <ResponseField name="recipe_name" type="string">
+      Recipe name
+    </ResponseField>
+
+    <ResponseField name="status" type="string">
+      Current status: `in_progress`, `completed`, `cancelled`
+    </ResponseField>
+
+    <ResponseField name="planned_quantity" type="number">
+      Expected production quantity
+    </ResponseField>
+
+    <ResponseField name="actual_quantity" type="number">
+      Final production quantity (null if in progress)
+    </ResponseField>
+
+    <ResponseField name="yield_percentage" type="number">
+      Actual vs planned yield percentage (null if in progress)
+    </ResponseField>
+
+    <ResponseField name="quality_score" type="number">
+      Quality rating (null if in progress)
+    </ResponseField>
+
+    <ResponseField name="assigned_chef" type="string">
+      Chef identifier
+    </ResponseField>
+
+    <ResponseField name="started_at" type="string">
+      Production start timestamp (ISO 8601)
+    </ResponseField>
+
+    <ResponseField name="completed_at" type="string">
+      Completion timestamp (ISO 8601, null if in progress)
+    </ResponseField>
+
+    <ResponseField name="production_duration" type="integer">
+      Total production time in minutes (null if in progress)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+  <Expandable title="Pagination Object">
+    <ResponseField name="page" type="integer">
+      Current page number
+    </ResponseField>
+
+    <ResponseField name="per_page" type="integer">
+      Items per page
+    </ResponseField>
+
+    <ResponseField name="total" type="integer">
+      Total number of batches matching filters
+    </ResponseField>
+
+    <ResponseField name="total_pages" type="integer">
+      Total number of pages
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="summary" type="object">
+  Aggregated statistics for the filtered results
+  <Expandable title="Summary Object">
+    <ResponseField name="total_batches" type="integer">
+      Total batches in result set
+    </ResponseField>
+
+    <ResponseField name="total_quantity" type="number">
+      Sum of actual quantities
+    </ResponseField>
+
+    <ResponseField name="average_quality_score" type="number">
+      Average quality across completed batches
+    </ResponseField>
+
+    <ResponseField name="average_yield_percentage" type="number">
+      Average yield percentage
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.salsaasaservice.com/v2/production/batches?start_date=2024-01-01T00:00:00Z&end_date=2024-01-31T23:59:59Z&recipe_id=rec_456&status=completed&sort_by=quality_score&sort_order=desc" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  start_date: '2024-01-01T00:00:00Z',
+  end_date: '2024-01-31T23:59:59Z',
+  recipe_id: 'rec_456',
+  status: 'completed',
+  sort_by: 'quality_score',
+  sort_order: 'desc',
+});
+
+const batches = await fetch(
+  `https://api.salsaasaservice.com/v2/production/batches?${params}`,
+  {
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+    },
+  },
+).then((res) => res.json());
+```
+
+```python Python
+import requests
+
+params = {
+    'start_date': '2024-01-01T00:00:00Z',
+    'end_date': '2024-01-31T23:59:59Z',
+    'recipe_id': 'rec_456',
+    'status': 'completed',
+    'sort_by': 'quality_score',
+    'sort_order': 'desc'
+}
+
+response = requests.get(
+    'https://api.salsaasaservice.com/v2/production/batches',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params=params
+)
+
+batches = response.json()
+```
+
+```php PHP
+<?php
+$params = http_build_query([
+    'start_date' => '2024-01-01T00:00:00Z',
+    'end_date' => '2024-01-31T23:59:59Z',
+    'recipe_id' => 'rec_456',
+    'status' => 'completed',
+    'sort_by' => 'quality_score',
+    'sort_order' => 'desc'
+]);
+
+$ch = curl_init("https://api.salsaasaservice.com/v2/production/batches?{$params}");
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$batches = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "data": [
+    {
+      "id": "batch_790",
+      "batch_number": "BATCH-2024-015",
+      "recipe_id": "rec_456",
+      "recipe_name": "House Salsa",
+      "status": "completed",
+      "planned_quantity": 5.0,
+      "actual_quantity": 4.9,
+      "yield_percentage": 98.0,
+      "quality_score": 9.5,
+      "assigned_chef": "chef_123",
+      "started_at": "2024-01-28T08:00:00Z",
+      "completed_at": "2024-01-28T09:25:00Z",
+      "production_duration": 85
+    },
+    {
+      "id": "batch_789",
+      "batch_number": "BATCH-2024-001",
+      "recipe_id": "rec_456",
+      "recipe_name": "House Salsa",
+      "status": "completed",
+      "planned_quantity": 5.0,
+      "actual_quantity": 4.8,
+      "yield_percentage": 96.0,
+      "quality_score": 9.2,
+      "assigned_chef": "chef_123",
+      "started_at": "2024-01-15T08:00:00Z",
+      "completed_at": "2024-01-15T09:30:00Z",
+      "production_duration": 90
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 50,
+    "total": 2,
+    "total_pages": 1
+  },
+  "summary": {
+    "total_batches": 2,
+    "total_quantity": 9.7,
+    "average_quality_score": 9.35,
+    "average_yield_percentage": 97.0
+  }
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "INVALID_DATE_RANGE",
+    "message": "start_date must be before end_date",
+    "details": {
+      "start_date": "2024-02-01T00:00:00Z",
+      "end_date": "2024-01-01T00:00:00Z"
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Tip>
+  **Export Data**: Combine filtering with the `per_page=100` parameter to export
+  production data for external analysis or reporting tools.
+</Tip>
+
+<Info>
+  **Summary Statistics**: The `summary` object provides quick insights without
+  needing to process the entire result set, useful for dashboards and reports.
+</Info>

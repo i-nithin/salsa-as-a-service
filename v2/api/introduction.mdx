@@ -1,0 +1,129 @@
+---
+title: 'Introduction'
+description: 'Welcome to the Salsa as a Service API documentation'
+icon: 'hand-wave'
+---
+
+<Info>
+  **New in v2.0**: GraphQL endpoint, enhanced webhooks, and AI-powered
+  forecasting
+</Info>
+
+Our RESTful API helps you manage salsa production from ingredient sourcing to batch tracking, with real-time analytics and quality monitoring. Built for commercial salsa producers, food manufacturers, and restaurants.
+
+## Base URL
+
+All API requests should be made to:
+
+```
+https://api.salsaasaservice.com/v2
+```
+
+<Tip>
+  **GraphQL Available**: For flexible data queries, use our GraphQL endpoint at
+  `https://api.salsaasaservice.com/graphql`
+</Tip>
+
+---
+
+## Core Resources
+
+Our API is organized around four main resources:
+
+<CardGroup cols={2}>
+  <Card title="Inventory" icon="boxes" href="/v2/api/inventory">
+    Manage ingredients, track stock levels, and monitor freshness
+  </Card>
+  <Card title="Recipes" icon="book-open" href="/v2/api/recipe">
+    Create and manage salsa recipes with production workflows
+  </Card>
+  <Card title="Production" icon="factory" href="/v2/api/product-tracking">
+    Track batches, quality metrics, and yield data
+  </Card>
+  <Card title="Analytics" icon="chart-line" href="/v2/api/analytics">
+    Access production insights and custom reports
+  </Card>
+</CardGroup>
+
+---
+
+## Key Features
+
+<AccordionGroup>
+  <Accordion title="Real-time Stock Tracking" icon="warehouse">
+    Monitor ingredient levels in real-time with automated low-stock alerts and expiry warnings via webhooks.
+  </Accordion>
+
+<Accordion title="Production Monitoring" icon="gauge">
+  Track every batch from start to finish with quality scores, yield analysis,
+  and efficiency metrics.
+</Accordion>
+
+<Accordion title="Analytics & Insights" icon="chart-no-axes-combined">
+  Access detailed production analytics, inventory optimization data, and custom
+  reporting capabilities.
+</Accordion>
+
+  <Accordion title="Webhook Notifications" icon="bell">
+    Get real-time notifications for critical events like low stock, quality alerts, and completed batches.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Rate Limits
+
+<CardGroup cols={3}>
+  <Card title="Free" icon="sprout">
+    1,000 requests/hour
+  </Card>
+  <Card title="Professional" icon="rocket">
+    10,000 requests/hour
+  </Card>
+  <Card title="Enterprise" icon="building">
+    100,000 requests/hour
+  </Card>
+</CardGroup>
+
+All responses include rate limit headers:
+
+```http
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 999
+X-RateLimit-Reset: 1640995200
+```
+
+---
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Email Support"
+    icon="mail"
+    href="mailto:api-support@salsaasaservice.com"
+  >
+    Direct access to our API team
+  </Card>
+  <Card
+    title="Developer Community"
+    icon="discord"
+    href="https://discord.gg/salsadev"
+  >
+    Join discussions with other developers
+  </Card>
+  <Card
+    title="Status Page"
+    icon="signal"
+    href="https://status.salsaasaservice.com"
+  >
+    Real-time API status and uptime
+  </Card>
+  <Card
+    title="Video Tutorials"
+    icon="video"
+    href="https://www.youtube.com/@salsadev"
+  >
+    Step-by-step integration guides
+  </Card>
+</CardGroup>

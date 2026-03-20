@@ -1,0 +1,337 @@
+---
+title: 'Create Recipe'
+api: 'POST /recipes'
+description: 'Create a new salsa recipe'
+---
+
+Define a new salsa recipe with ingredient requirements, production parameters, and preparation instructions.
+
+## Request Body
+
+<ParamField body="name" type="string" required>
+  Recipe name (e.g., "Spicy Chipotle Salsa")
+</ParamField>
+
+<ParamField body="description" type="string">
+  Brief description of the recipe and its characteristics
+</ParamField>
+
+<ParamField body="spice_level" type="string" required>
+  Heat level classification **Options:** `mild`, `medium`, `hot`, `extra_hot`
+</ParamField>
+
+<ParamField body="batch_size" type="number" required>
+  Standard batch size quantity
+</ParamField>
+
+<ParamField body="yield" type="string" required>
+  Unit for batch size measurement **Options:** `gallons`, `quarts`, `liters`,
+  `units`
+</ParamField>
+
+<ParamField body="prep_time" type="integer" required>
+  Preparation time in minutes
+</ParamField>
+
+<ParamField body="ingredients" type="array" required>
+  Array of ingredient requirements Each ingredient object must include: -
+  `ingredient_id` (string, required) - Ingredient identifier - `quantity`
+  (number, required) - Amount needed - `unit` (string, required) - Unit of
+  measurement - `preparation_notes` (string, optional) - Special preparation
+  instructions
+</ParamField>
+
+<ParamField body="instructions" type="array">
+  Step-by-step preparation instructions Array of instruction strings in order of
+  execution
+</ParamField>
+
+<ParamField body="storage_instructions" type="string">
+  Storage and shelf-life information
+</ParamField>
+
+<ParamField body="allergens" type="array">
+  List of allergen warnings (e.g., `["garlic", "onion"]`)
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique recipe identifier
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Recipe name
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Recipe description
+</ResponseField>
+
+<ResponseField name="spice_level" type="string">
+  Heat level
+</ResponseField>
+
+<ResponseField name="batch_size" type="number">
+  Standard batch quantity
+</ResponseField>
+
+<ResponseField name="yield" type="string">
+  Batch unit
+</ResponseField>
+
+<ResponseField name="prep_time" type="integer">
+  Preparation time in minutes
+</ResponseField>
+
+<ResponseField name="ingredients" type="array">
+  Ingredient requirements list
+</ResponseField>
+
+<ResponseField name="estimated_cost_per_batch" type="number">
+  Calculated cost based on current ingredient prices
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Creation timestamp (ISO 8601)
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.salsaasaservice.com/v2/recipes \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Spicy Chipotle Salsa",
+    "description": "Smoky and spicy chipotle-based salsa with roasted garlic",
+    "spice_level": "hot",
+    "batch_size": 3.0,
+    "yield": "gallons",
+    "prep_time": 45,
+    "ingredients": [
+      {
+        "ingredient_id": "ing_123",
+        "quantity": 3.0,
+        "unit": "lbs",
+        "preparation_notes": "Fire-roasted"
+      },
+      {
+        "ingredient_id": "ing_789",
+        "quantity": 1.5,
+        "unit": "lbs",
+        "preparation_notes": "Diced"
+      }
+    ],
+    "instructions": [
+      "Fire-roast tomatoes until charred",
+      "Blend chipotle peppers with roasted garlic",
+      "Combine all ingredients and simmer for 20 minutes"
+    ],
+    "storage_instructions": "Refrigerate up to 14 days. Can be frozen for 6 months.",
+    "allergens": ["garlic"]
+  }'
+```
+
+```javascript JavaScript
+const recipe = await fetch('https://api.salsaasaservice.com/v2/recipes', {
+  method: 'POST',
+  headers: {
+    Authorization: 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    name: 'Spicy Chipotle Salsa',
+    description: 'Smoky and spicy chipotle-based salsa with roasted garlic',
+    spice_level: 'hot',
+    batch_size: 3.0,
+    yield: 'gallons',
+    prep_time: 45,
+    ingredients: [
+      {
+        ingredient_id: 'ing_123',
+        quantity: 3.0,
+        unit: 'lbs',
+        preparation_notes: 'Fire-roasted',
+      },
+      {
+        ingredient_id: 'ing_789',
+        quantity: 1.5,
+        unit: 'lbs',
+        preparation_notes: 'Diced',
+      },
+    ],
+    instructions: [
+      'Fire-roast tomatoes until charred',
+      'Blend chipotle peppers with roasted garlic',
+      'Combine all ingredients and simmer for 20 minutes',
+    ],
+    storage_instructions:
+      'Refrigerate up to 14 days. Can be frozen for 6 months.',
+    allergens: ['garlic'],
+  }),
+});
+
+const data = await recipe.json();
+```
+
+```python Python
+import requests
+
+payload = {
+    'name': 'Spicy Chipotle Salsa',
+    'description': 'Smoky and spicy chipotle-based salsa with roasted garlic',
+    'spice_level': 'hot',
+    'batch_size': 3.0,
+    'yield': 'gallons',
+    'prep_time': 45,
+    'ingredients': [
+        {
+            'ingredient_id': 'ing_123',
+            'quantity': 3.0,
+            'unit': 'lbs',
+            'preparation_notes': 'Fire-roasted'
+        },
+        {
+            'ingredient_id': 'ing_789',
+            'quantity': 1.5,
+            'unit': 'lbs',
+            'preparation_notes': 'Diced'
+        }
+    ],
+    'instructions': [
+        'Fire-roast tomatoes until charred',
+        'Blend chipotle peppers with roasted garlic',
+        'Combine all ingredients and simmer for 20 minutes'
+    ],
+    'storage_instructions': 'Refrigerate up to 14 days. Can be frozen for 6 months.',
+    'allergens': ['garlic']
+}
+
+response = requests.post(
+    'https://api.salsaasaservice.com/v2/recipes',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json=payload
+)
+
+recipe = response.json()
+```
+
+```php PHP
+<?php
+$data = [
+    'name' => 'Spicy Chipotle Salsa',
+    'description' => 'Smoky and spicy chipotle-based salsa with roasted garlic',
+    'spice_level' => 'hot',
+    'batch_size' => 3.0,
+    'yield' => 'gallons',
+    'prep_time' => 45,
+    'ingredients' => [
+        [
+            'ingredient_id' => 'ing_123',
+            'quantity' => 3.0,
+            'unit' => 'lbs',
+            'preparation_notes' => 'Fire-roasted'
+        ],
+        [
+            'ingredient_id' => 'ing_789',
+            'quantity' => 1.5,
+            'unit' => 'lbs',
+            'preparation_notes' => 'Diced'
+        ]
+    ],
+    'instructions' => [
+        'Fire-roast tomatoes until charred',
+        'Blend chipotle peppers with roasted garlic',
+        'Combine all ingredients and simmer for 20 minutes'
+    ],
+    'storage_instructions' => 'Refrigerate up to 14 days. Can be frozen for 6 months.',
+    'allergens' => ['garlic']
+];
+
+$ch = curl_init('https://api.salsaasaservice.com/v2/recipes');
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY',
+    'Content-Type: application/json'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$recipe = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201 Created
+{
+  "id": "rec_789",
+  "name": "Spicy Chipotle Salsa",
+  "description": "Smoky and spicy chipotle-based salsa with roasted garlic",
+  "spice_level": "hot",
+  "batch_size": 3.0,
+  "yield": "gallons",
+  "prep_time": 45,
+  "ingredients": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "quantity": 3.0,
+      "unit": "lbs",
+      "preparation_notes": "Fire-roasted"
+    },
+    {
+      "ingredient_id": "ing_789",
+      "name": "Chipotle Peppers",
+      "quantity": 1.5,
+      "unit": "lbs",
+      "preparation_notes": "Diced"
+    }
+  ],
+  "instructions": [
+    "Fire-roast tomatoes until charred",
+    "Blend chipotle peppers with roasted garlic",
+    "Combine all ingredients and simmer for 20 minutes"
+  ],
+  "storage_instructions": "Refrigerate up to 14 days. Can be frozen for 6 months.",
+  "allergens": ["garlic"],
+  "estimated_cost_per_batch": 18.75,
+  "created_at": "2024-01-15T16:00:00Z"
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "INVALID_INGREDIENT",
+    "message": "One or more ingredient IDs are invalid",
+    "details": {
+      "invalid_ids": ["ing_999"]
+    }
+  }
+}
+```
+
+```json 422 Unprocessable Entity
+{
+  "error": {
+    "code": "DUPLICATE_RECIPE_NAME",
+    "message": "A recipe with this name already exists",
+    "details": {
+      "existing_recipe_id": "rec_456"
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Info>
+  **Cost Calculation**: The API automatically calculates
+  `estimated_cost_per_batch` based on current ingredient prices in your
+  inventory.
+</Info>

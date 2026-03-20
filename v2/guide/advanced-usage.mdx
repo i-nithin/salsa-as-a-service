@@ -1,11 +1,13 @@
 ---
-title: "Advanced Usage"
-description: "Master AI forecasting, IoT monitoring, automation, and enterprise features in v2.0"
+title: 'Advanced Usage'
+description: 'Master AI forecasting, IoT monitoring, automation, and enterprise features in v2.0'
 ---
 
 # Advanced Usage Guide
 
 Unlock the full potential of Salsa as a Service v2.0 with AI-powered features, IoT integration, advanced automation, and enterprise-grade capabilities.
+
+---
 
 ## AI-Powered Demand Forecasting
 
@@ -13,46 +15,89 @@ Unlock the full potential of Salsa as a Service v2.0 with AI-powered features, I
 
 v2.0's AI forecasting engine uses multiple machine learning models to predict salsa demand with industry-leading accuracy:
 
-
-
-
 ### Configuring Advanced Forecasting
 
-
-1. **Select Forecast Horizon**
-   Choose your forecasting window based on your operational needs:
+<Steps>
+  <Step title="Select Forecast Horizon">
+    Choose your forecasting window based on your operational needs:
     - **Short-term (7 days)**: Daily production planning
     - **Medium-term (14 days)**: Ingredient ordering and staffing
     - **Long-term (30+ days)**: Strategic planning and seasonal prep
-
-2. **Configure Data Sources**
-   Connect additional data sources to improve accuracy:
-    ```javascript
+  </Step>
+  
+  <Step title="Configure Data Sources">
+    Connect additional data sources to improve accuracy:
+    
+    <CodeGroup>
+    
+    ```javascript JavaScript
     const forecastConfig = {
       data_sources: {
         pos_sales: true,
         reservations: true,
-        weather_api: "openweathermap",
-        events: ["eventbrite", "local_calendar"],
-        foot_traffic: "sensor_data",
-        social_media: ["yelp", "google_reviews"]
+        weather_api: 'openweathermap',
+        events: ['eventbrite', 'local_calendar'],
+        foot_traffic: 'sensor_data',
+        social_media: ['yelp', 'google_reviews'],
       },
       model_parameters: {
         confidence_level: 0.95,
-        seasonality: "auto_detect",
-        trend_sensitivity: "medium",
-        anomaly_detection: true
-      }
+        seasonality: 'auto_detect',
+        trend_sensitivity: 'medium',
+        anomaly_detection: true,
+      },
     };
     ```
-
-3. **Set Alert Thresholds**
-   Configure alerts for significant forecast changes or anomalies.
-
-4. **Enable Auto-Actions**
-   Let AI automatically adjust production schedules based on forecasts.
-
-
+    
+    ```python Python
+    forecast_config = {
+        'data_sources': {
+            'pos_sales': True,
+            'reservations': True,
+            'weather_api': 'openweathermap',
+            'events': ['eventbrite', 'local_calendar'],
+            'foot_traffic': 'sensor_data',
+            'social_media': ['yelp', 'google_reviews'],
+        },
+        'model_parameters': {
+            'confidence_level': 0.95,
+            'seasonality': 'auto_detect',
+            'trend_sensitivity': 'medium',
+            'anomaly_detection': True,
+        },
+    }
+    ```
+    
+    ```json JSON
+    {
+      "data_sources": {
+        "pos_sales": true,
+        "reservations": true,
+        "weather_api": "openweathermap",
+        "events": ["eventbrite", "local_calendar"],
+        "foot_traffic": "sensor_data",
+        "social_media": ["yelp", "google_reviews"]
+      },
+      "model_parameters": {
+        "confidence_level": 0.95,
+        "seasonality": "auto_detect",
+        "trend_sensitivity": "medium",
+        "anomaly_detection": true
+      }
+    }
+    ```
+    
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Set Alert Thresholds">
+    Configure alerts for significant forecast changes or anomalies.
+  </Step>
+  
+  <Step title="Enable Auto-Actions">
+    Let AI automatically adjust production schedules based on forecasts.
+  </Step>
+</Steps>
 
 ### Interpreting Forecast Results
 
@@ -88,48 +133,44 @@ The AI provides rich forecast data with confidence intervals:
 
 Monitor and improve your forecast accuracy over time:
 
+<Tabs>
+  <Tab title="Accuracy Metrics" icon="target">
+    - **MAPE**: Mean Absolute Percentage Error - **RMSE**: Root Mean Square
+    Error - **Forecast Bias**: Systematic over/under prediction - **Confidence
+    Intervals**: Actual vs predicted ranges
+  </Tab>
 
-#### Accuracy Metrics
+  <Tab title="Model Performance" icon="chart-line">
+    View which models perform best for different scenarios: - Short-term vs
+    long-term accuracy - Recipe-specific performance - Seasonal pattern
+    recognition - Event impact prediction
+  </Tab>
 
-- **MAPE**: Mean Absolute Percentage Error
-    - **RMSE**: Root Mean Square Error
-    - **Forecast Bias**: Systematic over/under prediction
-    - **Confidence Intervals**: Actual vs predicted ranges
+  <Tab title="Continuous Learning" icon="brain">
+    The AI automatically: - Retrains models weekly with new data - Adjusts
+    weights based on accuracy - Identifies and adapts to new patterns - A/B
+    tests model improvements
+  </Tab>
+</Tabs>
 
-#### Model Performance
-
-View which models perform best for different scenarios:
-    - Short-term vs long-term accuracy
-    - Recipe-specific performance
-    - Seasonal pattern recognition
-    - Event impact prediction
-
-#### Continuous Learning
-
-The AI automatically:
-    - Retrains models weekly with new data
-    - Adjusts weights based on accuracy
-    - Identifies and adapts to new patterns
-    - A/B tests model improvements
-
-
+---
 
 ## IoT Sensor Integration
 
 ### Sensor Types and Capabilities
 
-
-
-
 ### Real-Time Monitoring Dashboard
 
 Access comprehensive sensor data in real-time:
 
-> **Note:**
-**Dashboard Features**: Live sensor feeds, historical trends, anomaly alerts, predictive maintenance warnings, and automated reports.
+<Note>
+  **Dashboard Features**: Live sensor feeds, historical trends, anomaly alerts,
+  predictive maintenance warnings, and automated reports.
+</Note>
 
+<CodeGroup>
 
-```python
+```python Python
 # Example: Query sensor data via API
 from salsa_sdk import SalsaClient
 
@@ -153,28 +194,57 @@ history = client.iot.query_history(
 )
 ```
 
+```javascript JavaScript
+// Example: Query sensor data via API
+const salsa = new SalsaClient({ apiKey: 'your_api_key' });
+
+// Get real-time sensor readings
+const sensors = await salsa.iot.getSensors({ location: 'kitchen_1' });
+for (const sensor of sensors) {
+  const reading = await sensor.getLatestReading();
+  console.log(`${sensor.name}: ${reading.value} ${reading.unit}`);
+
+  if (reading.isAnomaly()) {
+    console.log(`⚠️  Alert: ${reading.anomalyDetails}`);
+  }
+}
+
+// Query historical data
+const history = await salsa.iot.queryHistory({
+  sensorId: 'temp_sensor_001',
+  startDate: '2024-01-01',
+  endDate: '2024-01-31',
+  aggregation: 'hourly',
+});
+```
+
+</CodeGroup>
+
 ### Predictive Maintenance
 
 AI analyzes sensor patterns to predict equipment failures before they occur:
 
+<Steps>
+  <Step title="Equipment Profiling">
+    System learns normal operating parameters for each piece of equipment.
+  </Step>
 
-1. **Equipment Profiling**
-   System learns normal operating parameters for each piece of equipment.
+  <Step title="Anomaly Detection">
+    ML models detect subtle changes that indicate potential issues: -
+    Temperature fluctuations - Unusual vibration patterns - Performance
+    degradation - Power consumption changes
+  </Step>
 
-2. **Anomaly Detection**
-   ML models detect subtle changes that indicate potential issues:
-    - Temperature fluctuations
-    - Unusual vibration patterns
-    - Performance degradation
-    - Power consumption changes
+  <Step title="Failure Prediction">
+    Predicts equipment failures 3-14 days in advance with 85% accuracy.
+  </Step>
 
-3. **Failure Prediction**
-   Predicts equipment failures 3-14 days in advance with 85% accuracy.
+  <Step title="Automated Alerts">
+    Notifies maintenance team with specific recommended actions.
+  </Step>
+</Steps>
 
-4. **Automated Alerts**
-   Notifies maintenance team with specific recommended actions.
-
-
+---
 
 ## Advanced Automation
 
@@ -182,10 +252,11 @@ AI analyzes sensor patterns to predict equipment failures before they occur:
 
 Let AI manage your ingredient inventory automatically:
 
-
-#### Configuration
-
-```javascript
+<Tabs>
+  <Tab title="Configuration" icon="settings">
+    <CodeGroup>
+    
+    ```javascript JavaScript
     const autoOrderConfig = {
       enabled: true,
       suppliers: ["sysco", "us_foods"],
@@ -206,68 +277,85 @@ Let AI manage your ingredient inventory automatically:
       }
     };
     ```
-
-#### Order Logic
-
-The AI considers multiple factors:
-
+    
+    ```python Python
+    auto_order_config = {
+        'enabled': True,
+        'suppliers': ['sysco', 'us_foods'],
+        'rules': {
+            'reorder_trigger': 'forecast_based',  # or 'threshold_based'
+            'lead_time_buffer': 2,  # days
+            'safety_stock_level': 1.5,  # multiplier
+            'max_order_frequency': 'daily',
+            'budget_constraints': {
+                'monthly_max': 50000,
+                'per_order_max': 5000
+            }
+        },
+        'approval_workflow': {
+            'auto_approve_under': 1000,
+            'require_approval_over': 1000,
+            'approvers': ['manager@restaurant.com']
+        }
+    }
+    ```
+    
+    </CodeGroup>
+  </Tab>
+  
+  <Tab title="Order Logic" icon="brain">
+    The AI considers multiple factors:
+    
     1. **Demand Forecast**: Predicted usage for next 7-30 days
     2. **Current Inventory**: Real-time stock levels
     3. **Supplier Lead Times**: Historical delivery times
     4. **Cost Optimization**: Best pricing and minimum order quantities
     5. **Seasonality**: Seasonal ingredient availability
     6. **Quality**: Supplier quality scores and ratings
-
-#### Order Monitoring
-
-Track automated orders:
-
+  </Tab>
+  
+  <Tab title="Order Monitoring" icon="eye">
+    Track automated orders:
+    
     - Order confirmation and tracking
     - Delivery status updates
     - Quality verification upon receipt
     - Automatic inventory updates
     - Cost tracking and budget alerts
-
-
+  </Tab>
+</Tabs>
 
 ### Smart Production Scheduling
 
 AI optimizes production schedules for maximum efficiency:
 
-
-
-
 ### Workflow Automation
 
 Create custom automation workflows with our visual workflow builder:
 
+<Steps>
+  <Step title="Choose Trigger">
+    Select what initiates the workflow: - Time-based (schedule) - Event-based
+    (low stock, quality alert) - Forecast-based (predicted demand spike) -
+    Manual trigger
+  </Step>
 
-1. **Choose Trigger**
-   Select what initiates the workflow:
-    - Time-based (schedule)
-    - Event-based (low stock, quality alert)
-    - Forecast-based (predicted demand spike)
-    - Manual trigger
+  <Step title="Define Conditions">
+    Set conditions that must be met: - Inventory levels - Staff availability -
+    Equipment status - Budget constraints
+  </Step>
 
-2. **Define Conditions**
-   Set conditions that must be met:
-    - Inventory levels
-    - Staff availability
-    - Equipment status
-    - Budget constraints
+  <Step title="Configure Actions">
+    Choose automated actions: - Create production batches - Send notifications -
+    Order ingredients - Update schedules - Generate reports
+  </Step>
 
-3. **Configure Actions**
-   Choose automated actions:
-    - Create production batches
-    - Send notifications
-    - Order ingredients
-    - Update schedules
-    - Generate reports
+  <Step title="Set Approvals">
+    Optional: require human approval before executing certain actions.
+  </Step>
+</Steps>
 
-4. **Set Approvals**
-   Optional: require human approval before executing certain actions.
-
-
+---
 
 ## Enterprise Features
 
@@ -275,36 +363,31 @@ Create custom automation workflows with our visual workflow builder:
 
 Manage restaurant chains of any size with centralized control:
 
+<AccordionGroup>
+  <Accordion title="Centralized Dashboard" icon="layout-dashboard">
+    - View all locations on a single dashboard - Compare performance across
+    locations - Identify top and bottom performers - Share best practices across
+    the organization
+  </Accordion>
 
-#### Centralized Dashboard
+  <Accordion title="Location Groups" icon="folder">
+    - Organize locations into regions or brands - Apply group-level policies and
+    settings - Run regional reports and analytics - Manage bulk operations
+    (updates, rollouts)
+  </Accordion>
 
-- View all locations on a single dashboard
-    - Compare performance across locations
-    - Identify top and bottom performers
-    - Share best practices across the organization
+  <Accordion title="Recipe Distribution" icon="book-open">
+    - Maintain recipe consistency across locations - Push recipe updates to
+    selected locations - Allow location-specific modifications - Track recipe
+    version history
+  </Accordion>
 
-#### Location Groups
-
-- Organize locations into regions or brands
-    - Apply group-level policies and settings
-    - Run regional reports and analytics
-    - Manage bulk operations (updates, rollouts)
-
-#### Recipe Distribution
-
-- Maintain recipe consistency across locations
-    - Push recipe updates to selected locations
-    - Allow location-specific modifications
-    - Track recipe version history
-
-#### Inventory Transfers
-
-- Transfer inventory between locations
-    - Optimize stock distribution
-    - Reduce waste through inter-location transfers
-    - Track transfer history and costs
-
-
+  <Accordion title="Inventory Transfers" icon="truck">
+    - Transfer inventory between locations - Optimize stock distribution -
+    Reduce waste through inter-location transfers - Track transfer history and
+    costs
+  </Accordion>
+</AccordionGroup>
 
 ### Advanced RBAC (Role-Based Access Control)
 
@@ -312,12 +395,12 @@ Fine-grained permission management for enterprise security:
 
 ```yaml
 # Example: Custom role definition
-role_name: "Regional Quality Manager"
+role_name: 'Regional Quality Manager'
 permissions:
   # Location access
   locations:
-    access_level: "region"  # all, region, location, none
-    regions: ["southwest", "west_coast"]
+    access_level: 'region' # all, region, location, none
+    regions: ['southwest', 'west_coast']
 
   # Feature permissions
   quality_control:
@@ -338,7 +421,7 @@ permissions:
 
   # Data permissions
   data_access:
-    pii: false  # Personal Identifiable Information
+    pii: false # Personal Identifiable Information
     financial: false
     operational: true
 
@@ -350,18 +433,14 @@ permissions:
 
 ### Compliance & Audit
 
-
-
-
 ### API & Integration Platform
 
 Build custom solutions with our enterprise API:
 
-
-#### GraphQL API
-
-Modern, flexible API with real-time subscriptions:
-
+<Tabs>
+  <Tab title="GraphQL API" icon="share-2">
+    Modern, flexible API with real-time subscriptions:
+    
     ```graphql
     query GetProductionForecast {
       forecast(location: "loc_123", days: 7) {
@@ -377,7 +456,7 @@ Modern, flexible API with real-time subscriptions:
         }
       }
     }
-
+    
     subscription OnQualityAlert {
       qualityAlert(location: "loc_123") {
         id
@@ -388,34 +467,36 @@ Modern, flexible API with real-time subscriptions:
       }
     }
     ```
-
-#### REST API
-
-Traditional REST endpoints for compatibility:
-
+  </Tab>
+  
+  <Tab title="REST API" icon="code">
+    Traditional REST endpoints for compatibility:
+    
     ```bash
     # Get forecast
     curl -X GET https://api.salsaasaservice.com/v2/forecast \
       -H "Authorization: Bearer YOUR_API_KEY" \
       -H "Content-Type: application/json"
-
+    
     # Create production batch
     curl -X POST https://api.salsaasaservice.com/v2/production/batches \
       -H "Authorization: Bearer YOUR_API_KEY" \
       -d '{"recipe_id": "rec_456", "quantity": 5.0}'
     ```
-
-#### Webhooks v2
-
-Enhanced webhook system with:
-
+  </Tab>
+  
+  <Tab title="Webhooks v2" icon="webhook">
+    Enhanced webhook system with:
+    
     - Guaranteed delivery with retry logic
     - Event filtering and routing
     - Payload transformation
     - Signature verification
     - Delivery status tracking
-
-    ```javascript
+    
+    <CodeGroup>
+    
+    ```javascript JavaScript
     // Webhook payload example
     {
       "event": "quality.alert.created",
@@ -434,8 +515,32 @@ Enhanced webhook system with:
       "signature": "sha256=abc123..."
     }
     ```
+    
+    ```python Python
+    # Webhook payload example
+    {
+        "event": "quality.alert.created",
+        "timestamp": "2024-01-15T10:30:00Z",
+        "data": {
+            "alert_id": "alert_789",
+            "location_id": "loc_123",
+            "severity": "high",
+            "message": "Temperature out of range",
+            "sensor_id": "temp_001",
+            "reading": {
+                "value": 45.3,
+                "threshold": 40.0
+            }
+        },
+        "signature": "sha256=abc123..."
+    }
+    ```
+    
+    </CodeGroup>
+  </Tab>
+</Tabs>
 
-
+---
 
 ## Performance Optimization
 
@@ -458,10 +563,7 @@ query GetLocations @cache(ttl: 300) {
 }
 
 # Use pagination for large datasets
-query GetProductionHistory(
-  $first: Int = 50,
-  $after: String
-) {
+query GetProductionHistory($first: Int = 50, $after: String) {
   productionBatches(first: $first, after: $after) {
     edges {
       node {
@@ -483,25 +585,29 @@ query GetProductionHistory(
 
 Implement caching for optimal performance:
 
+<Steps>
+  <Step title="CDN Caching">
+    Static resources cached at edge locations for fast global access.
+  </Step>
 
-1. **CDN Caching**
-   Static resources cached at edge locations for fast global access.
+  <Step title="API Response Caching">
+    Frequently accessed data cached with configurable TTL.
+  </Step>
 
-2. **API Response Caching**
-   Frequently accessed data cached with configurable TTL.
+  <Step title="Client-Side Caching">
+    Use our SDK's built-in caching for repeated queries.
+  </Step>
 
-3. **Client-Side Caching**
-   Use our SDK's built-in caching for repeated queries.
+  <Step title="Cache Invalidation">
+    Automatic cache invalidation on data updates.
+  </Step>
+</Steps>
 
-4. **Cache Invalidation**
-   Automatic cache invalidation on data updates.
-
-
+---
 
 ## Best Practices
 
-
-
+---
 
 ## Need Help?
 
@@ -513,6 +619,7 @@ Advanced features require advanced support:
 - 🎓 **Training Programs**: On-site and virtual training for your team
 - 📞 **24/7 Support**: Enterprise support available around the clock
 
-> **Note:**
-**Enterprise Support**: All advanced features include priority support with 1-hour response SLA for critical issues.
-
+<Note>
+  **Enterprise Support**: All advanced features include priority support with
+  1-hour response SLA for critical issues.
+</Note>

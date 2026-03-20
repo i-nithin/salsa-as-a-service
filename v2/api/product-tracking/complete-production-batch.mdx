@@ -1,0 +1,303 @@
+---
+title: 'Complete Production Batch'
+api: 'PUT /production/batches/{batch_id}/complete'
+description: 'Mark a batch as completed with quality metrics'
+---
+
+Mark a production batch as completed and record final quality metrics, actual yield, and production notes.
+
+## Path Parameters
+
+<ParamField path="batch_id" type="string" required>
+  Unique identifier for the batch (e.g., `batch_789`)
+</ParamField>
+
+## Request Body
+
+<ParamField body="actual_quantity" type="number" required>
+  Final production quantity (in recipe's yield unit)
+</ParamField>
+
+<ParamField body="quality_score" type="number" required>
+  Quality rating on a 0-10 scale
+  
+  - **9-10**: Excellent quality
+  - **7-8.9**: Good quality
+  - **5-6.9**: Acceptable quality
+  - **Below 5**: Poor quality (triggers quality alert webhook)
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Production notes, observations, or issues encountered
+</ParamField>
+
+<ParamField body="completed_at" type="string" required>
+  Completion timestamp
+  
+  ISO 8601 format: `2024-01-15T09:30:00Z`
+</ParamField>
+
+<ParamField body="temperature_log" type="array">
+  Optional temperature readings during production
+  
+  Array of objects with `timestamp` and `temperature` (in Fahrenheit)
+</ParamField>
+
+<ParamField body="waste_quantity" type="number">
+  Amount of waste/spillage (same unit as recipe yield)
+</ParamField>
+
+<ParamField body="packaging_details" type="object">
+  Packaging information
+  
+  **Fields:**
+  - `container_type` (string) - Type of container used
+  - `container_count` (integer) - Number of containers filled
+  - `batch_code` (string) - Batch code for product labeling
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Batch identifier
+</ResponseField>
+
+<ResponseField name="recipe_id" type="string">
+  Recipe identifier
+</ResponseField>
+
+<ResponseField name="recipe_name" type="string">
+  Recipe name
+</ResponseField>
+
+<ResponseField name="batch_number" type="string">
+  Batch tracking number
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Updated status: `completed`
+</ResponseField>
+
+<ResponseField name="planned_quantity" type="number">
+  Originally planned quantity
+</ResponseField>
+
+<ResponseField name="actual_quantity" type="number">
+  Final production quantity
+</ResponseField>
+
+<ResponseField name="yield_percentage" type="number">
+  Actual vs planned yield percentage
+</ResponseField>
+
+<ResponseField name="quality_score" type="number">
+  Quality rating
+</ResponseField>
+
+<ResponseField name="quality_rating" type="string">
+  Qualitative rating: `excellent`, `good`, `acceptable`, `poor`
+</ResponseField>
+
+<ResponseField name="started_at" type="string">
+  Production start timestamp (ISO 8601)
+</ResponseField>
+
+<ResponseField name="completed_at" type="string">
+  Completion timestamp (ISO 8601)
+</ResponseField>
+
+<ResponseField name="production_duration" type="integer">
+  Total production time in minutes
+</ResponseField>
+
+<ResponseField name="assigned_chef" type="string">
+  Chef identifier
+</ResponseField>
+
+<ResponseField name="ingredients_used" type="array">
+  Actual ingredients consumed (updated from inventory)
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT https://api.salsaasaservice.com/v2/production/batches/batch_789/complete \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "actual_quantity": 4.8,
+    "quality_score": 9.2,
+    "notes": "Excellent batch, perfect consistency and color",
+    "completed_at": "2024-01-15T09:30:00Z",
+    "waste_quantity": 0.2,
+    "packaging_details": {
+      "container_type": "32oz jars",
+      "container_count": 19,
+      "batch_code": "HS-2024-001"
+    }
+  }'
+```
+
+```javascript JavaScript
+const result = await fetch(
+  'https://api.salsaasaservice.com/v2/production/batches/batch_789/complete',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      actual_quantity: 4.8,
+      quality_score: 9.2,
+      notes: 'Excellent batch, perfect consistency and color',
+      completed_at: '2024-01-15T09:30:00Z',
+      waste_quantity: 0.2,
+      packaging_details: {
+        container_type: '32oz jars',
+        container_count: 19,
+        batch_code: 'HS-2024-001'
+      }
+    })
+  }
+);
+
+const data = await result.json();
+```
+
+```python Python
+import requests
+
+payload = {
+    'actual_quantity': 4.8,
+    'quality_score': 9.2,
+    'notes': 'Excellent batch, perfect consistency and color',
+    'completed_at': '2024-01-15T09:30:00Z',
+    'waste_quantity': 0.2,
+    'packaging_details': {
+        'container_type': '32oz jars',
+        'container_count': 19,
+        'batch_code': 'HS-2024-001'
+    }
+}
+
+response = requests.put(
+    'https://api.salsaasaservice.com/v2/production/batches/batch_789/complete',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json=payload
+)
+
+data = response.json()
+```
+
+```php PHP
+<?php
+$data = [
+    'actual_quantity' => 4.8,
+    'quality_score' => 9.2,
+    'notes' => 'Excellent batch, perfect consistency and color',
+    'completed_at' => '2024-01-15T09:30:00Z',
+    'waste_quantity' => 0.2,
+    'packaging_details' => [
+        'container_type' => '32oz jars',
+        'container_count' => 19,
+        'batch_code' => 'HS-2024-001'
+    ]
+];
+
+$ch = curl_init('https://api.salsaasaservice.com/v2/production/batches/batch_789/complete');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY',
+    'Content-Type: application/json'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$result = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "id": "batch_789",
+  "recipe_id": "rec_456",
+  "recipe_name": "House Salsa",
+  "batch_number": "BATCH-2024-001",
+  "status": "completed",
+  "planned_quantity": 5.0,
+  "actual_quantity": 4.8,
+  "yield_percentage": 96.0,
+  "quality_score": 9.2,
+  "quality_rating": "excellent",
+  "started_at": "2024-01-15T08:00:00Z",
+  "completed_at": "2024-01-15T09:30:00Z",
+  "production_duration": 90,
+  "assigned_chef": "chef_123",
+  "notes": "Excellent batch, perfect consistency and color",
+  "waste_quantity": 0.2,
+  "packaging_details": {
+    "container_type": "32oz jars",
+    "container_count": 19,
+    "batch_code": "HS-2024-001"
+  },
+  "ingredients_used": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "quantity": 2.0,
+      "unit": "lbs"
+    }
+  ]
+}
+```
+
+```json 404 Not Found
+{
+  "error": {
+    "code": "BATCH_NOT_FOUND",
+    "message": "Batch with ID 'batch_789' does not exist"
+  }
+}
+```
+
+```json 409 Conflict
+{
+  "error": {
+    "code": "BATCH_ALREADY_COMPLETED",
+    "message": "This batch has already been marked as completed",
+    "details": {
+      "completed_at": "2024-01-15T09:30:00Z"
+    }
+  }
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "INVALID_QUALITY_SCORE",
+    "message": "Quality score must be between 0 and 10",
+    "details": {
+      "provided_score": 12.5
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Info>
+  **Webhook Triggers**: 
+  - A `production.batch_completed` webhook event is triggered when a batch is completed
+  - If `quality_score` is below 5.0, a `quality.alert` webhook is also triggered
+</Info>
+
+<Warning>
+  **Inventory Updates**: Completing a batch automatically deducts the reserved ingredients from your inventory. This action cannot be undone.
+</Warning>

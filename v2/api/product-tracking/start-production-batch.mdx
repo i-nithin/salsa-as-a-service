@@ -1,0 +1,255 @@
+---
+title: 'Start Production Batch'
+api: 'POST /production/batches'
+description: 'Initiate a new salsa production batch'
+---
+
+Begin tracking a new production batch. This endpoint creates a batch record, reserves inventory, and starts the production timeline.
+
+## Request Body
+
+<ParamField body="recipe_id" type="string" required>
+  Recipe to produce (e.g., `rec_456`)
+</ParamField>
+
+<ParamField body="batch_number" type="string" required>
+  Unique batch identifier for tracking **Format:** `BATCH-YYYY-###` (e.g.,
+  `BATCH-2024-001`)
+</ParamField>
+
+<ParamField body="planned_quantity" type="number" required>
+  Expected production quantity in recipe's yield unit
+</ParamField>
+
+<ParamField body="production_date" type="string" required>
+  Scheduled production start time ISO 8601 format: `2024-01-15T08:00:00Z`
+</ParamField>
+
+<ParamField body="assigned_chef" type="string">
+  Chef ID assigned to this batch (e.g., `chef_123`)
+</ParamField>
+
+<ParamField body="priority" type="string" default="normal">
+  Production priority level **Options:** `low`, `normal`, `high`, `urgent`
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Optional production notes or special instructions
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique batch identifier
+</ResponseField>
+
+<ResponseField name="recipe_id" type="string">
+  Recipe being produced
+</ResponseField>
+
+<ResponseField name="recipe_name" type="string">
+  Recipe display name
+</ResponseField>
+
+<ResponseField name="batch_number" type="string">
+  Batch tracking number
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current batch status: `in_progress`, `completed`, `cancelled`
+</ResponseField>
+
+<ResponseField name="planned_quantity" type="number">
+  Expected production quantity
+</ResponseField>
+
+<ResponseField name="started_at" type="string">
+  Production start timestamp (ISO 8601)
+</ResponseField>
+
+<ResponseField name="assigned_chef" type="string">
+  Assigned chef identifier
+</ResponseField>
+
+<ResponseField name="ingredients_reserved" type="array">
+  List of ingredients reserved for this batch
+  <Expandable title="Reserved Ingredient Object">
+    <ResponseField name="ingredient_id" type="string">
+      Ingredient identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Ingredient name
+    </ResponseField>
+
+    <ResponseField name="quantity" type="number">
+      Reserved quantity
+    </ResponseField>
+
+    <ResponseField name="unit" type="string">
+      Unit of measurement
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.salsaasaservice.com/v2/production/batches \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "recipe_id": "rec_456",
+    "batch_number": "BATCH-2024-001",
+    "planned_quantity": 5.0,
+    "production_date": "2024-01-15T08:00:00Z",
+    "assigned_chef": "chef_123",
+    "priority": "normal",
+    "notes": "Customer order for restaurant delivery"
+  }'
+```
+
+```javascript JavaScript
+const batch = await fetch(
+  'https://api.salsaasaservice.com/v2/production/batches',
+  {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      recipe_id: 'rec_456',
+      batch_number: 'BATCH-2024-001',
+      planned_quantity: 5.0,
+      production_date: '2024-01-15T08:00:00Z',
+      assigned_chef: 'chef_123',
+      priority: 'normal',
+      notes: 'Customer order for restaurant delivery',
+    }),
+  },
+);
+
+const data = await batch.json();
+```
+
+```python Python
+import requests
+
+payload = {
+    'recipe_id': 'rec_456',
+    'batch_number': 'BATCH-2024-001',
+    'planned_quantity': 5.0,
+    'production_date': '2024-01-15T08:00:00Z',
+    'assigned_chef': 'chef_123',
+    'priority': 'normal',
+    'notes': 'Customer order for restaurant delivery'
+}
+
+response = requests.post(
+    'https://api.salsaasaservice.com/v2/production/batches',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json=payload
+)
+
+batch = response.json()
+```
+
+```php PHP
+<?php
+$data = [
+    'recipe_id' => 'rec_456',
+    'batch_number' => 'BATCH-2024-001',
+    'planned_quantity' => 5.0,
+    'production_date' => '2024-01-15T08:00:00Z',
+    'assigned_chef' => 'chef_123',
+    'priority' => 'normal',
+    'notes' => 'Customer order for restaurant delivery'
+];
+
+$ch = curl_init('https://api.salsaasaservice.com/v2/production/batches');
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY',
+    'Content-Type: application/json'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$batch = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201 Created
+{
+  "id": "batch_789",
+  "recipe_id": "rec_456",
+  "recipe_name": "House Salsa",
+  "batch_number": "BATCH-2024-001",
+  "status": "in_progress",
+  "planned_quantity": 5.0,
+  "started_at": "2024-01-15T08:00:00Z",
+  "assigned_chef": "chef_123",
+  "priority": "normal",
+  "ingredients_reserved": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "quantity": 2.0,
+      "unit": "lbs"
+    },
+    {
+      "ingredient_id": "ing_456",
+      "name": "Jalapeño Peppers",
+      "quantity": 0.5,
+      "unit": "lbs"
+    }
+  ]
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "DUPLICATE_BATCH_NUMBER",
+    "message": "A batch with number 'BATCH-2024-001' already exists",
+    "details": {
+      "existing_batch_id": "batch_788"
+    }
+  }
+}
+```
+
+```json 422 Insufficient Stock
+{
+  "error": {
+    "code": "INSUFFICIENT_STOCK",
+    "message": "Insufficient stock to start production batch",
+    "details": {
+      "insufficient_ingredients": [
+        {
+          "ingredient_id": "ing_123",
+          "name": "Roma Tomatoes",
+          "required": 2.0,
+          "available": 1.5,
+          "shortage": 0.5,
+          "unit": "lbs"
+        }
+      ]
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Warning>
+  **Inventory Reservation**: Starting a batch automatically reserves the
+  required ingredients from your inventory. Ensure sufficient stock is available
+  before initiating production.
+</Warning>

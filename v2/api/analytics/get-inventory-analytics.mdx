@@ -1,0 +1,266 @@
+---
+title: 'Inventory Analytics'
+api: 'GET /analytics/inventory'
+description: 'Get inventory usage insights and optimization recommendations'
+---
+
+Retrieve detailed analytics about inventory usage patterns, turnover rates, and cost analysis to help optimize purchasing and reduce waste.
+
+## Query Parameters
+
+<ParamField query="period" type="string" required>
+  Analysis time period **Options:** `7d`, `30d`, `90d`
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by ingredient category **Options:** `vegetables`, `spices`, `liquids`,
+  `preservatives`
+</ParamField>
+
+<ParamField query="include_recommendations" type="boolean" default="true">
+  Include AI-powered optimization recommendations
+</ParamField>
+
+## Response
+
+<ResponseField name="period" type="string">
+  Analysis period
+</ResponseField>
+
+<ResponseField name="total_ingredients" type="integer">
+  Number of ingredients tracked
+</ResponseField>
+
+<ResponseField name="total_value" type="number">
+  Total inventory value in USD
+</ResponseField>
+
+<ResponseField name="turnover_rate" type="number">
+  Average inventory turnover rate (times per period)
+</ResponseField>
+
+<ResponseField name="waste_value" type="number">
+  Value of wasted/expired inventory in USD
+</ResponseField>
+
+<ResponseField name="ingredient_usage" type="array">
+  Detailed usage statistics per ingredient
+  <Expandable title="Ingredient Usage Object">
+    <ResponseField name="ingredient_id" type="string">
+      Ingredient identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Ingredient name
+    </ResponseField>
+
+    <ResponseField name="category" type="string">
+      Category classification
+    </ResponseField>
+
+    <ResponseField name="total_used" type="number">
+      Total quantity used in period
+    </ResponseField>
+
+    <ResponseField name="average_daily_usage" type="number">
+      Average daily consumption
+    </ResponseField>
+
+    <ResponseField name="days_until_depleted" type="integer">
+      Estimated days until stock depleted at current usage rate
+    </ResponseField>
+
+    <ResponseField name="turnover_rate" type="number">
+      Individual turnover rate
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="slow_moving_items" type="array">
+  Ingredients with low turnover rates
+</ResponseField>
+
+<ResponseField name="fast_moving_items" type="array">
+  Ingredients with high turnover rates
+</ResponseField>
+
+<ResponseField name="expiring_soon" type="array">
+  Ingredients expiring within 7 days
+  <Expandable title="Expiring Item Object">
+    <ResponseField name="ingredient_id" type="string">
+      Ingredient identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Ingredient name
+    </ResponseField>
+
+    <ResponseField name="current_stock" type="number">
+      Current stock quantity
+    </ResponseField>
+
+    <ResponseField name="expiry_date" type="string">
+      Expiry date (ISO 8601)
+    </ResponseField>
+
+    <ResponseField name="days_until_expiry" type="integer">
+      Days remaining until expiry
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="recommendations" type="array">
+  AI-powered optimization recommendations (only if include_recommendations=true)
+  <Expandable title="Recommendation Object">
+    <ResponseField name="type" type="string">
+      Recommendation type: `reduce_order`, `increase_order`,
+      `consolidate_supplier`, `alternative_ingredient`
+    </ResponseField>
+
+    <ResponseField name="ingredient_id" type="string">
+      Related ingredient identifier
+    </ResponseField>
+
+    <ResponseField name="title" type="string">
+      Short recommendation title
+    </ResponseField>
+
+    <ResponseField name="description" type="string">
+      Detailed recommendation explanation
+    </ResponseField>
+
+    <ResponseField name="potential_savings" type="number">
+      Estimated cost savings in USD
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.salsaasaservice.com/v2/analytics/inventory?period=30d&include_recommendations=true" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  period: '30d',
+  include_recommendations: 'true',
+});
+
+const analytics = await fetch(
+  `https://api.salsaasaservice.com/v2/analytics/inventory?${params}`,
+  {
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+    },
+  },
+).then((res) => res.json());
+```
+
+```python Python
+import requests
+
+params = {
+    'period': '30d',
+    'include_recommendations': True
+}
+
+response = requests.get(
+    'https://api.salsaasaservice.com/v2/analytics/inventory',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params=params
+)
+
+analytics = response.json()
+```
+
+```php PHP
+<?php
+$params = http_build_query([
+    'period' => '30d',
+    'include_recommendations' => 'true'
+]);
+
+$ch = curl_init("https://api.salsaasaservice.com/v2/analytics/inventory?{$params}");
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$analytics = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "period": "30d",
+  "total_ingredients": 42,
+  "total_value": 2847.5,
+  "turnover_rate": 3.2,
+  "waste_value": 127.8,
+  "ingredient_usage": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "category": "vegetables",
+      "total_used": 145.5,
+      "average_daily_usage": 4.85,
+      "days_until_depleted": 5,
+      "turnover_rate": 5.8
+    }
+  ],
+  "slow_moving_items": [
+    {
+      "ingredient_id": "ing_456",
+      "name": "Cumin Seeds",
+      "turnover_rate": 0.8
+    }
+  ],
+  "fast_moving_items": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "turnover_rate": 5.8
+    }
+  ],
+  "expiring_soon": [
+    {
+      "ingredient_id": "ing_789",
+      "name": "Cilantro",
+      "current_stock": 2.5,
+      "expiry_date": "2024-01-18T00:00:00Z",
+      "days_until_expiry": 3
+    }
+  ],
+  "recommendations": [
+    {
+      "type": "reduce_order",
+      "ingredient_id": "ing_456",
+      "title": "Reduce Cumin Seeds Order Quantity",
+      "description": "Low turnover rate indicates overstocking. Consider reducing order quantity by 30%.",
+      "potential_savings": 45.6
+    },
+    {
+      "type": "increase_order",
+      "ingredient_id": "ing_123",
+      "title": "Increase Roma Tomatoes Buffer Stock",
+      "description": "High usage rate with frequent stockouts. Increase safety stock by 20%.",
+      "potential_savings": 0
+    }
+  ]
+}
+```
+
+</ResponseExample>
+
+<Info>
+  **AI Recommendations**: The optimization recommendations use machine learning
+  models trained on historical usage patterns to identify cost-saving
+  opportunities.
+</Info>

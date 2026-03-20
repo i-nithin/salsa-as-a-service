@@ -1,0 +1,237 @@
+---
+title: 'Update Recipe'
+api: 'PUT /recipes/{recipe_id}'
+description: 'Modify an existing recipe'
+---
+
+Update an existing recipe's details, ingredients, or instructions. Only include fields you want to modify.
+
+## Path Parameters
+
+<ParamField path="recipe_id" type="string" required>
+  Unique identifier for the recipe (e.g., `rec_456`)
+</ParamField>
+
+## Request Body
+
+<ParamField body="name" type="string">
+  Recipe name
+</ParamField>
+
+<ParamField body="description" type="string">
+  Recipe description
+</ParamField>
+
+<ParamField body="spice_level" type="string">
+  Heat level classification **Options:** `mild`, `medium`, `hot`, `extra_hot`
+</ParamField>
+
+<ParamField body="batch_size" type="number">
+  Standard batch size
+</ParamField>
+
+<ParamField body="yield" type="string">
+  Unit for batch size
+</ParamField>
+
+<ParamField body="prep_time" type="integer">
+  Preparation time in minutes
+</ParamField>
+
+<ParamField body="ingredients" type="array">
+  Updated ingredient list (replaces existing ingredients)
+</ParamField>
+
+<ParamField body="instructions" type="array">
+  Updated preparation instructions
+</ParamField>
+
+<ParamField body="storage_instructions" type="string">
+  Storage guidelines
+</ParamField>
+
+<ParamField body="allergens" type="array">
+  Updated allergen list
+</ParamField>
+
+<ParamField body="active" type="boolean">
+  Set to `false` to archive the recipe (prevents use in new production batches)
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Recipe identifier
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Updated recipe name
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Updated description
+</ResponseField>
+
+<ResponseField name="spice_level" type="string">
+  Heat level
+</ResponseField>
+
+<ResponseField name="batch_size" type="number">
+  Batch quantity
+</ResponseField>
+
+<ResponseField name="yield" type="string">
+  Batch unit
+</ResponseField>
+
+<ResponseField name="prep_time" type="integer">
+  Preparation time in minutes
+</ResponseField>
+
+<ResponseField name="ingredients" type="array">
+  Updated ingredient requirements
+</ResponseField>
+
+<ResponseField name="estimated_cost_per_batch" type="number">
+  Recalculated cost based on new ingredients
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Update timestamp (ISO 8601)
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT https://api.salsaasaservice.com/v2/recipes/rec_456 \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Our signature medium-spice salsa with fresh cilantro",
+    "prep_time": 35,
+    "storage_instructions": "Refrigerate up to 10 days"
+  }'
+```
+
+```javascript JavaScript
+const recipe = await fetch(
+  'https://api.salsaasaservice.com/v2/recipes/rec_456',
+  {
+    method: 'PUT',
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      description: 'Our signature medium-spice salsa with fresh cilantro',
+      prep_time: 35,
+      storage_instructions: 'Refrigerate up to 10 days',
+    }),
+  },
+);
+
+const data = await recipe.json();
+```
+
+```python Python
+import requests
+
+payload = {
+    'description': 'Our signature medium-spice salsa with fresh cilantro',
+    'prep_time': 35,
+    'storage_instructions': 'Refrigerate up to 10 days'
+}
+
+response = requests.put(
+    'https://api.salsaasaservice.com/v2/recipes/rec_456',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json=payload
+)
+
+recipe = response.json()
+```
+
+```php PHP
+<?php
+$data = [
+    'description' => 'Our signature medium-spice salsa with fresh cilantro',
+    'prep_time' => 35,
+    'storage_instructions' => 'Refrigerate up to 10 days'
+];
+
+$ch = curl_init('https://api.salsaasaservice.com/v2/recipes/rec_456');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY',
+    'Content-Type: application/json'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$recipe = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "id": "rec_456",
+  "name": "House Salsa",
+  "description": "Our signature medium-spice salsa with fresh cilantro",
+  "spice_level": "medium",
+  "batch_size": 5.0,
+  "yield": "gallons",
+  "prep_time": 35,
+  "ingredients": [
+    {
+      "ingredient_id": "ing_123",
+      "name": "Roma Tomatoes",
+      "quantity": 2.0,
+      "unit": "lbs"
+    }
+  ],
+  "storage_instructions": "Refrigerate up to 10 days",
+  "estimated_cost_per_batch": 12.5,
+  "created_at": "2024-01-10T09:00:00Z",
+  "updated_at": "2024-01-15T18:30:00Z"
+}
+```
+
+```json 404 Not Found
+{
+  "error": {
+    "code": "RECIPE_NOT_FOUND",
+    "message": "Recipe with ID 'rec_456' does not exist"
+  }
+}
+```
+
+```json 409 Conflict
+{
+  "error": {
+    "code": "RECIPE_IN_USE",
+    "message": "Cannot modify recipe while batches are in production",
+    "details": {
+      "active_batches": ["batch_789", "batch_790"]
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Warning>
+  **Active Batches**: Updating ingredient quantities or removing ingredients
+  will not affect in-progress production batches. Only future batches will use
+  the updated recipe.
+</Warning>
+
+<Tip>
+  **Archiving Recipes**: Set `active: false` to archive a recipe instead of
+  deleting it. Archived recipes maintain historical data but cannot be used for
+  new production batches.
+</Tip>
