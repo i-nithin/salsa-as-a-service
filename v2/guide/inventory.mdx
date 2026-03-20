@@ -1,9 +1,7 @@
 ---
-title: "Inventory Management - v2.0"
-description: "AI-powered inventory tracking with IoT sensors and predictive analytics"
+title: 'Inventory Management'
+description: 'AI-powered inventory tracking with IoT sensors and predictive analytics'
 ---
-
-# Inventory Management - v2.0
 
 Track salsa ingredients with AI-powered predictions and real-time IoT sensor monitoring.
 
@@ -11,68 +9,89 @@ Track salsa ingredients with AI-powered predictions and real-time IoT sensor mon
 
 Our v2.0 inventory management system uses artificial intelligence and IoT sensors to provide intelligent tracking, predictive ordering, and automated waste prevention.
 
+---
+
 ## Key Features
 
-### AI-Powered Tracking
+<Tabs>
+  <Tab title="AI-Powered Tracking" icon="brain">
+    Monitor your ingredient levels with intelligent predictions:
+    
+    - **Predictive stock levels**: AI forecasts when you'll run out
+    - **Automated reordering**: Smart ordering based on usage patterns
+    - **Usage predictions**: Machine learning predicts ingredient needs
+    - **Anomaly detection**: AI identifies unusual consumption patterns
+    
+    <CodeGroup>
+    
+    ```javascript inventory.js
+    // Example: Get AI inventory predictions
+    const predictions = await salsa.ai.inventory.predict({
+      location: "kitchen_1",
+      horizon_days: 7
+    });
+    
+    console.log(`Predicted reorder date: ${predictions.reorder_date}`);
+    ```
+    
+    </CodeGroup>
+  </Tab>
+  
+  <Tab title="IoT Sensor Integration" icon="wifi">
+    Real-time monitoring with connected sensors:
+    
+    - **RFID tracking**: Automatic ingredient scanning
+    - **Temperature sensors**: Monitor refrigeration conditions
+    - **Weight sensors**: Real-time stock level tracking
+    - **Freshness sensors**: Chemical sensors detect spoilage
+  </Tab>
+  
+  <Tab title="Smart Waste Prevention" icon="trash-2">
+    AI-driven waste reduction:
+    
+    - Predicts optimal order quantities
+    - Suggests recipes to use near-expiry ingredients
+    - Identifies waste patterns and root causes
+    - Reduces waste by up to 60% compared to v1.0
+  </Tab>
+</Tabs>
 
-Monitor your ingredient levels with intelligent predictions:
-
-- **Predictive stock levels**: AI forecasts when you'll run out
-- **Automated reordering**: Smart ordering based on usage patterns
-- **Usage predictions**: Machine learning predicts ingredient needs
-- **Anomaly detection**: AI identifies unusual consumption patterns
-
-```javascript
-// Example: Get AI inventory predictions
-const predictions = await salsa.ai.inventory.predict({
-  location: "kitchen_1",
-  horizon_days: 7
-});
-
-console.log(`Predicted reorder date: ${predictions.reorder_date}`);
-```
-
-### IoT Sensor Integration
-
-Real-time monitoring with connected sensors:
-
-- **RFID tracking**: Automatic ingredient scanning
-- **Temperature sensors**: Monitor refrigeration conditions
-- **Weight sensors**: Real-time stock level tracking
-- **Freshness sensors**: Chemical sensors detect spoilage
-
-### Smart Waste Prevention
-
-AI-driven waste reduction:
-
-- Predicts optimal order quantities
-- Suggests recipes to use near-expiry ingredients
-- Identifies waste patterns and root causes
-- Reduces waste by up to 60% compared to v1.0
+---
 
 ## Stock Management
 
-### AI-Powered Low Stock Alerts
+<AccordionGroup>
 
-Intelligent alerts that learn from your patterns:
+  <Accordion title="AI-Powered Low Stock Alerts" icon="bell">
 
-- Predictive alerts before you run out
-- Seasonal adjustment recommendations
-- Event-based usage predictions
-- Supplier lead time optimization
+    Intelligent alerts that learn from your patterns:
 
-> **Note:**
-**New in v2.0**: AI learns your usage patterns and automatically adjusts alert thresholds based on historical data and upcoming events.
+      - Predictive alerts before you run out
+      - Seasonal adjustment recommendations
+      - Event-based usage predictions
+      - Supplier lead time optimization
 
+    <Note>
+      **New in v2.0**: AI learns your usage patterns and automatically adjusts
+      alert thresholds based on historical data and upcoming events.
+    </Note>
 
-### Automated Supplier Integration
+  </Accordion>
 
-Seamless ordering with AI optimization:
+  <Accordion title="Automated Supplier Integration" icon="truck">
 
-- Automatic purchase order generation
-- Price comparison across suppliers
-- Quality-based supplier recommendations
-- Delivery schedule optimization
+    Seamless ordering with AI optimization:
+
+      - Automatic purchase order generation
+      - Price comparison across suppliers
+      - Quality-based supplier recommendations
+      - Delivery schedule optimization
+
+  </Accordion>
+
+</AccordionGroup>
+
+---
 
 ## IoT Dashboard
 
@@ -83,44 +102,56 @@ Real-time sensor monitoring:
 - Weight-based inventory levels
 - Freshness indicators
 
+---
+
 ## AI Insights
 
-### Usage Pattern Analysis
+<Tabs>
+  <Tab title="Usage Pattern Analysis" icon="chart-line">
+    AI identifies trends and patterns:
+    
+    - Peak usage times by day/season
+    - Recipe popularity trends
+    - Waste hotspots
+    - Cost optimization opportunities
+  </Tab>
+  
+  <Tab title="Predictive Ordering" icon="shopping-cart">
+    Let AI handle your ordering:
+    
+    <CodeGroup>
+    
+    ```javascript inventory.js
+    // Example: Enable AI auto-ordering
+    const autoOrder = await salsa.ai.inventory.enableAutoOrder({
+      location: "kitchen_1",
+      max_order_value: 5000,
+      approval_required_over: 1000,
+      preferred_suppliers: ["sysco", "us_foods"]
+    });
+    ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
 
-AI identifies trends and patterns:
-
-- Peak usage times by day/season
-- Recipe popularity trends
-- Waste hotspots
-- Cost optimization opportunities
-
-### Predictive Ordering
-
-Let AI handle your ordering:
-
-```javascript
-// Example: Enable AI auto-ordering
-const autoOrder = await salsa.ai.inventory.enableAutoOrder({
-  location: "kitchen_1",
-  max_order_value: 5000,
-  approval_required_over: 1000,
-  preferred_suppliers: ["sysco", "us_foods"]
-});
-```
+---
 
 ## Getting Started
 
+<Steps>
+  <Step title="Connect IoT Sensors">
+    Install RFID tags and temperature sensors in your storage areas.
+  </Step>
 
-1. **Connect IoT Sensors**
-   Install RFID tags and temperature sensors in your storage areas.
+<Step title="Enable AI Features">
+  Activate AI predictions and import 90 days of historical data.
+</Step>
 
-2. **Enable AI Features**
-   Activate AI predictions and import 90 days of historical data.
+<Step title="Configure Auto-Ordering">
+  Set up automated ordering rules and supplier preferences.
+</Step>
 
-3. **Configure Auto-Ordering**
-   Set up automated ordering rules and supplier preferences.
-
-4. **Monitor & Optimize**
-   Let AI learn from your patterns and optimize over time.
-
-
+  <Step title="Monitor & Optimize">
+    Let AI learn from your patterns and optimize over time.
+  </Step>
+</Steps>

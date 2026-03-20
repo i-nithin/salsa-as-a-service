@@ -25,8 +25,8 @@ Surveillez vos niveaux d'ingrédients avec des prédictions intelligentes :
 ```javascript
 // Exemple : Obtenir les prédictions d'inventaire IA
 const predictions = await salsa.ai.inventory.predict({
-  location: "kitchen_1",
-  horizon_days: 7
+  location: 'kitchen_1',
+  horizon_days: 7,
 });
 
 console.log(`Date de réapprovisionnement prévue : ${predictions.reorder_date}`);
@@ -61,9 +61,11 @@ Alertes intelligentes qui apprennent de vos modèles :
 - Prédictions d'utilisation basées sur les événements
 - Optimisation du délai de livraison des fournisseurs
 
-> **Note:**
-**Nouveau dans v2.0** : L'IA apprend vos modèles d'utilisation et ajuste automatiquement les seuils d'alerte en fonction des données historiques et des événements à venir.
-
+<Note>
+  **Nouveau dans v2.0** : L'IA apprend vos modèles d'utilisation et ajuste
+  automatiquement les seuils d'alerte en fonction des données historiques et des
+  événements à venir.
+</Note>
 
 ### Intégration fournisseur automatisée
 
@@ -114,7 +116,6 @@ Générez des rapports d'inventaire détaillés alimentés par IA :
 
 ## Démarrage
 
-
 1. **Installer les capteurs IoT**
    Configurez les capteurs RFID, température et poids dans votre cuisine.
 
@@ -126,5 +127,3 @@ Générez des rapports d'inventaire détaillés alimentés par IA :
 
 4. **Surveiller et optimiser**
    Examinez les insights IA et ajustez les paramètres selon les besoins.
-
-

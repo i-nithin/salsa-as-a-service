@@ -1,0 +1,214 @@
+---
+title: 'Create Ingredient'
+api: 'POST /ingredients'
+description: 'Add a new ingredient to your inventory'
+---
+
+Add a new ingredient to your inventory catalog with initial stock levels and supplier information.
+
+## Request Body
+
+<ParamField body="name" type="string" required>
+  Display name for the ingredient (e.g., "Roma Tomatoes")
+</ParamField>
+
+<ParamField body="category" type="string" required>
+  Ingredient category **Options:** `vegetables`, `spices`, `liquids`,
+  `preservatives`
+</ParamField>
+
+<ParamField body="initial_stock" type="number" required>
+  Starting stock quantity
+</ParamField>
+
+<ParamField body="unit" type="string" required>
+  Unit of measurement **Options:** `lbs`, `oz`, `kg`, `g`, `ml`, `l`, `units`
+</ParamField>
+
+<ParamField body="supplier" type="string">
+  Supplier name or identifier
+</ParamField>
+
+<ParamField body="expiry_date" type="string">
+  Expiry date in ISO 8601 format (e.g., "2024-01-25T00:00:00Z")
+</ParamField>
+
+<ParamField body="stock_threshold" type="number">
+  Low stock alert threshold. When stock falls below this value, a webhook
+  notification is triggered.
+</ParamField>
+
+<ParamField body="cost_per_unit" type="number">
+  Cost per unit for inventory valuation
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique identifier for the created ingredient
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Ingredient name
+</ResponseField>
+
+<ResponseField name="category" type="string">
+  Ingredient category
+</ResponseField>
+
+<ResponseField name="current_stock" type="number">
+  Current stock level (initially set to initial_stock)
+</ResponseField>
+
+<ResponseField name="unit" type="string">
+  Unit of measurement
+</ResponseField>
+
+<ResponseField name="supplier" type="string">
+  Supplier information
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of creation
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.salsaasaservice.com/v2/ingredients \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jalapeño Peppers",
+    "category": "vegetables",
+    "initial_stock": 5.0,
+    "unit": "lbs",
+    "supplier": "Spice Garden",
+    "expiry_date": "2024-01-25T00:00:00Z",
+    "stock_threshold": 3.0,
+    "cost_per_unit": 2.50
+  }'
+```
+
+```javascript JavaScript
+const ingredient = await fetch(
+  'https://api.salsaasaservice.com/v2/ingredients',
+  {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      name: 'Jalapeño Peppers',
+      category: 'vegetables',
+      initial_stock: 5.0,
+      unit: 'lbs',
+      supplier: 'Spice Garden',
+      expiry_date: '2024-01-25T00:00:00Z',
+      stock_threshold: 3.0,
+      cost_per_unit: 2.5,
+    }),
+  },
+);
+
+const data = await ingredient.json();
+```
+
+```python Python
+import requests
+
+payload = {
+    'name': 'Jalapeño Peppers',
+    'category': 'vegetables',
+    'initial_stock': 5.0,
+    'unit': 'lbs',
+    'supplier': 'Spice Garden',
+    'expiry_date': '2024-01-25T00:00:00Z',
+    'stock_threshold': 3.0,
+    'cost_per_unit': 2.50
+}
+
+response = requests.post(
+    'https://api.salsaasaservice.com/v2/ingredients',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json=payload
+)
+
+ingredient = response.json()
+```
+
+```php PHP
+<?php
+$data = [
+    'name' => 'Jalapeño Peppers',
+    'category' => 'vegetables',
+    'initial_stock' => 5.0,
+    'unit' => 'lbs',
+    'supplier' => 'Spice Garden',
+    'expiry_date' => '2024-01-25T00:00:00Z',
+    'stock_threshold' => 3.0,
+    'cost_per_unit' => 2.50
+];
+
+$ch = curl_init('https://api.salsaasaservice.com/v2/ingredients');
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY',
+    'Content-Type: application/json'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$ingredient = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201 Created
+{
+  "id": "ing_789",
+  "name": "Jalapeño Peppers",
+  "category": "vegetables",
+  "current_stock": 5.0,
+  "unit": "lbs",
+  "supplier": "Spice Garden",
+  "expiry_date": "2024-01-25T00:00:00Z",
+  "stock_threshold": 3.0,
+  "cost_per_unit": 2.5,
+  "created_at": "2024-01-15T14:30:00Z"
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "INVALID_REQUEST",
+    "message": "Validation failed",
+    "details": {
+      "missing_fields": ["name", "category"],
+      "invalid_fields": {
+        "initial_stock": "Must be a positive number"
+      }
+    }
+  }
+}
+```
+
+```json 422 Unprocessable Entity
+{
+  "error": {
+    "code": "DUPLICATE_INGREDIENT",
+    "message": "An ingredient with this name already exists",
+    "details": {
+      "existing_id": "ing_123"
+    }
+  }
+}
+```
+
+</ResponseExample>

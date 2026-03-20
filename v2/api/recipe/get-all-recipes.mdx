@@ -1,0 +1,181 @@
+---
+title: 'List Recipes'
+api: 'GET /recipes'
+description: 'Retrieve all salsa recipes'
+---
+
+Retrieve all recipes in your account with optional filtering by spice level, search terms, or production status.
+
+## Query Parameters
+
+<ParamField query="page" type="integer" default="1">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="50">
+  Number of items per page (max: 100)
+</ParamField>
+
+<ParamField query="spice_level" type="string">
+  Filter by spice level **Options:** `mild`, `medium`, `hot`, `extra_hot`
+</ParamField>
+
+<ParamField query="search" type="string">
+  Search recipes by name or description
+</ParamField>
+
+<ParamField query="active_only" type="boolean" default="false">
+  Only return recipes currently in production
+</ParamField>
+
+## Response
+
+<ResponseField name="data" type="array">
+  Array of recipe objects
+  <Expandable title="Recipe Object">
+    <ResponseField name="id" type="string">
+      Unique recipe identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Recipe name
+    </ResponseField>
+
+    <ResponseField name="description" type="string">
+      Recipe description
+    </ResponseField>
+
+    <ResponseField name="spice_level" type="string">
+      Heat level classification
+    </ResponseField>
+
+    <ResponseField name="batch_size" type="number">
+      Standard batch size
+    </ResponseField>
+
+    <ResponseField name="yield" type="string">
+      Unit for batch size
+    </ResponseField>
+
+    <ResponseField name="prep_time" type="integer">
+      Preparation time in minutes
+    </ResponseField>
+
+    <ResponseField name="ingredients" type="array">
+      List of required ingredients
+    </ResponseField>
+
+    <ResponseField name="created_at" type="string">
+      Creation timestamp (ISO 8601)
+    </ResponseField>
+
+    <ResponseField name="updated_at" type="string">
+      Last update timestamp (ISO 8601)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.salsaasaservice.com/v2/recipes?spice_level=medium&search=chipotle" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  spice_level: 'medium',
+  search: 'chipotle',
+});
+
+const recipes = await fetch(
+  `https://api.salsaasaservice.com/v2/recipes?${params}`,
+  {
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+    },
+  },
+).then((res) => res.json());
+```
+
+```python Python
+import requests
+
+params = {
+    'spice_level': 'medium',
+    'search': 'chipotle'
+}
+
+response = requests.get(
+    'https://api.salsaasaservice.com/v2/recipes',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params=params
+)
+
+recipes = response.json()
+```
+
+```php PHP
+<?php
+$params = http_build_query([
+    'spice_level' => 'medium',
+    'search' => 'chipotle'
+]);
+
+$ch = curl_init("https://api.salsaasaservice.com/v2/recipes?{$params}");
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$recipes = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "data": [
+    {
+      "id": "rec_456",
+      "name": "House Salsa",
+      "description": "Our signature medium-spice salsa",
+      "spice_level": "medium",
+      "batch_size": 5.0,
+      "yield": "gallons",
+      "prep_time": 30,
+      "ingredients": [
+        {
+          "ingredient_id": "ing_123",
+          "name": "Roma Tomatoes",
+          "quantity": 2.0,
+          "unit": "lbs"
+        },
+        {
+          "ingredient_id": "ing_456",
+          "name": "Jalapeño Peppers",
+          "quantity": 0.5,
+          "unit": "lbs"
+        }
+      ],
+      "created_at": "2024-01-10T09:00:00Z",
+      "updated_at": "2024-01-15T14:30:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 50,
+    "total": 1
+  }
+}
+```
+
+</ResponseExample>

@@ -1,11 +1,7 @@
 ---
-title: "Quality Control - v2.0"
-description: "AI-powered quality prediction with automated IoT testing systems"
+title: 'Quality Control'
+description: 'AI-powered quality prediction with automated IoT testing systems'
 ---
-
-# Quality Control - v2.0
-
-Ensure consistent salsa quality with AI-powered prediction and automated IoT testing.
 
 ## Overview
 
@@ -13,58 +9,74 @@ v2.0 introduces AI quality prediction, automated IoT testing equipment, and comp
 
 ## AI Quality Prediction
 
-### Predictive Quality Scoring
+<Tabs>
+  <Tab title="Predictive Scoring" icon="gauge">
+    AI predicts quality scores before batch completion:
 
-AI predicts quality scores before batch completion:
+    - Analyzes ingredient quality data.
+    - Monitors production conditions in real-time.
+    - Predicts final quality score with 95% accuracy.
+    - Provides early warnings for potential issues.
 
-- Analyzes ingredient quality data
-- Monitors production conditions in real-time
-- Predicts final quality score with 95% accuracy
-- Provides early warnings for potential issues
+    <CodeGroup>
 
-```javascript
+```javascript quality.js
 // Example: Get AI quality prediction
 const prediction = await salsa.ai.quality.predict({
-  batch_id: "BATCH-2024-001",
-  current_stage: "mixing"
+  batch_id: 'BATCH-2024-001',
+  current_stage: 'mixing',
 });
 
 console.log(`Predicted quality: ${prediction.score}/10`);
 console.log(`Confidence: ${prediction.confidence}%`);
 ```
 
-### Anomaly Detection
+    </CodeGroup>
 
-AI identifies quality issues in real-time:
+  </Tab>
 
-- Unusual ingredient combinations
-- Temperature deviations during production
-- Inconsistent mixing times
-- pH level variations
+  <Tab title="Anomaly Detection" icon="alert-triangle">
+    AI identifies quality issues in real-time:
+ 
+    - Unusual ingredient combinations
+    - Temperature deviations during production
+    - Inconsistent mixing times
+    - pH level variations
+  </Tab>
+</Tabs>
+
+---
 
 ## IoT Automated Testing
 
-### Connected Testing Equipment
+<Tabs>
+  <Tab title="Connected Equipment" icon="plug">
+    Automated quality tests with IoT devices:
 
-Automated quality tests with IoT devices:
+    - **pH meters**: Continuous pH monitoring
+    - **Viscosity sensors**: Consistency measurements
+    - **Color sensors**: Visual consistency checks
+    - **Temperature probes**: Production temperature tracking
 
-- **pH meters**: Continuous pH monitoring
-- **Viscosity sensors**: Consistency measurements
-- **Color sensors**: Visual consistency checks
-- **Temperature probes**: Production temperature tracking
+  </Tab>
 
-### Computer Vision Inspection
+  <Tab title="Computer Vision" icon="eye">
+    AI-powered visual quality control:
 
-AI-powered visual quality control:
+    - Automated visual inspection using cameras.
+    - Defect detection (contamination, inconsistency).
+    - Portion control verification.
+    - Packaging quality checks.
 
-- Automated visual inspection using cameras
-- Defect detection (contamination, inconsistency)
-- Portion control verification
-- Packaging quality checks
+    <Note>
+      **New in v2.0**: Computer vision systems can inspect 100% of production,
+      compared to manual sampling in v1.0.
+    </Note>
 
-> **Note:**
-**New in v2.0**: Computer vision systems can inspect 100% of production, compared to manual sampling in v1.0.
+  </Tab>
+</Tabs>
 
+---
 
 ## Quality Scoring
 
@@ -72,22 +84,26 @@ AI-powered visual quality control:
 
 Machine learning improves quality assessment:
 
-```javascript
-// Example: Record quality with AI assistance
-const qualityCheck = await salsa.ai.quality.recordScore({
-  batch_id: "BATCH-2024-001",
-  automated_scores: {
-    visual_ai: 9.2,
-    ph_sensor: 8.8,
-    viscosity: 9.0,
-    temperature: 10.0
-  },
-  manual_scores: {
-    taste: 9.5
-  },
-  ai_analysis: true
-});
+<CodeGroup>
+```javascript quality.js
+  // Example: Record quality with AI assistance
+  const qualityCheck = await salsa.ai.quality.recordScore({
+    batch_id: 'BATCH-2024-001',
+    automated_scores: {
+      visual_ai: 9.2,
+      ph_sensor: 8.8,
+      viscosity: 9.0,
+      temperature: 10.0,
+    },
+    manual_scores: {
+      taste: 9.5,
+    },
+    ai_analysis: true,
+  });
 ```
+</CodeGroup>
+
+---
 
 ## Predictive Maintenance
 
@@ -98,51 +114,59 @@ AI monitors equipment health:
 - Recommends maintenance schedules
 - Reduces downtime by 75%
 
+---
+
 ## Quality Standards
 
-### Smart Standards
+<Tabs>
+  <Tab title="Smart Standards" icon="gauge">
+    AI-adjusted quality standards:
 
-AI-adjusted quality standards:
+    - Automatic threshold adjustments based on historical data
+    - Seasonal variation compensation
+    - Supplier quality correlation
+    - Customer feedback integration
 
-- Automatic threshold adjustments based on historical data
-- Seasonal variation compensation
-- Supplier quality correlation
-- Customer feedback integration
+  </Tab>
 
-### Real-Time Compliance
+  <Tab title="Real-Time Compliance" icon="shield-check">
+    Automated compliance monitoring:
 
-Automated compliance monitoring:
+    - HACCP automated documentation
+    - FDA regulation tracking
+    - Real-time violation alerts
+    - Digital audit trails
 
-- HACCP automated documentation
-- FDA regulation tracking
-- Real-time violation alerts
-- Digital audit trails
+  </Tab>
+</Tabs>
+
+---
 
 ## Quality Insights
 
-### AI-Powered Analytics
+<Tabs>
+  <Tab title="AI-Powered Analytics" icon="chart-mixed">
+    Deep quality insights:
 
-Deep quality insights:
+    - Root cause analysis for quality issues
+    - Correlation between ingredients and scores
+    - Supplier quality impact analysis
+    - Production condition optimization
 
-- Root cause analysis for quality issues
-- Correlation between ingredients and scores
-- Supplier quality impact analysis
-- Production condition optimization
+  </Tab>
 
-### Continuous Improvement
+  <Tab title="Continuous Improvement" icon="trending-up">
+    AI suggests quality improvements:
 
-AI suggests quality improvements:
+    - Ingredient substitution recommendations
+    - Process optimization suggestions
+    - Equipment upgrade recommendations
+    - Training needs identification
 
-- Ingredient substitution recommendations
-- Process optimization suggestions
-- Equipment upgrade recommendations
-- Training needs identification
+    <Warning>
+      **Critical Quality Alerts**: AI-detected safety issues trigger immediate
+      production halts and manager notifications.
+    </Warning>
 
-> **Warning:**
-**Critical Quality Alerts**: AI-detected safety issues trigger immediate production halts and manager notifications.
-
-
-## Best Practices
-
-
-
+  </Tab>
+</Tabs>

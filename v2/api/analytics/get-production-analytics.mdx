@@ -1,0 +1,258 @@
+---
+title: 'Production Analytics'
+api: 'GET /analytics/production'
+description: 'Analyze production performance and trends'
+---
+
+Retrieve comprehensive production analytics including batch performance, quality metrics, efficiency data, and trend analysis over specified time periods.
+
+## Query Parameters
+
+<ParamField query="period" type="string" required>
+  Analysis time period **Options:** `7d`, `30d`, `90d`, `1y`, `custom`
+</ParamField>
+
+<ParamField query="start_date" type="string">
+  Custom start date (required if period is `custom`) ISO 8601 format:
+  `2024-01-01T00:00:00Z`
+</ParamField>
+
+<ParamField query="end_date" type="string">
+  Custom end date (required if period is `custom`) ISO 8601 format:
+  `2024-01-31T23:59:59Z`
+</ParamField>
+
+<ParamField query="recipe_id" type="string">
+  Filter analytics for a specific recipe
+</ParamField>
+
+<ParamField query="chef_id" type="string">
+  Filter analytics by assigned chef
+</ParamField>
+
+<ParamField query="include_trends" type="boolean" default="false">
+  Include trend analysis and comparisons to previous period
+</ParamField>
+
+## Response
+
+<ResponseField name="period" type="string">
+  Analysis period label
+</ResponseField>
+
+<ResponseField name="start_date" type="string">
+  Period start date
+</ResponseField>
+
+<ResponseField name="end_date" type="string">
+  Period end date
+</ResponseField>
+
+<ResponseField name="total_batches" type="integer">
+  Total number of batches produced
+</ResponseField>
+
+<ResponseField name="total_quantity" type="number">
+  Total production quantity
+</ResponseField>
+
+<ResponseField name="average_quality_score" type="number">
+  Average quality score across all batches (0-10 scale)
+</ResponseField>
+
+<ResponseField name="waste_percentage" type="number">
+  Percentage of waste (planned vs actual yield)
+</ResponseField>
+
+<ResponseField name="efficiency_score" type="number">
+  Overall production efficiency score (0-100 scale)
+</ResponseField>
+
+<ResponseField name="top_performing_recipes" type="array">
+  List of best performing recipes
+  <Expandable title="Recipe Performance Object">
+    <ResponseField name="recipe_id" type="string">
+      Recipe identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Recipe name
+    </ResponseField>
+
+    <ResponseField name="batches" type="integer">
+      Number of batches produced
+    </ResponseField>
+
+    <ResponseField name="avg_quality" type="number">
+      Average quality score
+    </ResponseField>
+
+    <ResponseField name="total_quantity" type="number">
+      Total production quantity
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="quality_distribution" type="object">
+  Distribution of quality scores
+  
+  <Expandable title="Distribution Object">
+    <ResponseField name="excellent" type="integer">
+      Batches with quality score ≥ 9.0
+    </ResponseField>
+    
+    <ResponseField name="good" type="integer">
+      Batches with quality score 7.0-8.9
+    </ResponseField>
+    
+    <ResponseField name="acceptable" type="integer">
+      Batches with quality score 5.0-6.9
+    </ResponseField>
+    
+    <ResponseField name="poor" type="integer">
+      Batches with quality score < 5.0
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="trends" type="object">
+  Trend analysis compared to previous period (only if include_trends=true)
+  <Expandable title="Trends Object">
+    <ResponseField name="batches_change" type="number">
+      Percentage change in batch count
+    </ResponseField>
+
+    <ResponseField name="quality_change" type="number">
+      Change in average quality score
+    </ResponseField>
+
+    <ResponseField name="efficiency_change" type="number">
+      Change in efficiency score
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl "https://api.salsaasaservice.com/v2/analytics/production?period=30d&recipe_id=rec_456&include_trends=true" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  period: '30d',
+  recipe_id: 'rec_456',
+  include_trends: 'true',
+});
+
+const analytics = await fetch(
+  `https://api.salsaasaservice.com/v2/analytics/production?${params}`,
+  {
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+    },
+  },
+).then((res) => res.json());
+```
+
+```python Python
+import requests
+
+params = {
+    'period': '30d',
+    'recipe_id': 'rec_456',
+    'include_trends': True
+}
+
+response = requests.get(
+    'https://api.salsaasaservice.com/v2/analytics/production',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    params=params
+)
+
+analytics = response.json()
+```
+
+```php PHP
+<?php
+$params = http_build_query([
+    'period' => '30d',
+    'recipe_id' => 'rec_456',
+    'include_trends' => 'true'
+]);
+
+$ch = curl_init("https://api.salsaasaservice.com/v2/analytics/production?{$params}");
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$analytics = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "period": "30d",
+  "start_date": "2024-01-01T00:00:00Z",
+  "end_date": "2024-01-31T23:59:59Z",
+  "total_batches": 45,
+  "total_quantity": 225.0,
+  "average_quality_score": 8.7,
+  "waste_percentage": 2.3,
+  "efficiency_score": 94.5,
+  "top_performing_recipes": [
+    {
+      "recipe_id": "rec_456",
+      "name": "House Salsa",
+      "batches": 30,
+      "avg_quality": 9.1,
+      "total_quantity": 150.0
+    },
+    {
+      "recipe_id": "rec_789",
+      "name": "Spicy Chipotle Salsa",
+      "batches": 15,
+      "avg_quality": 8.8,
+      "total_quantity": 75.0
+    }
+  ],
+  "quality_distribution": {
+    "excellent": 28,
+    "good": 15,
+    "acceptable": 2,
+    "poor": 0
+  },
+  "trends": {
+    "batches_change": 12.5,
+    "quality_change": 0.3,
+    "efficiency_change": 2.1
+  }
+}
+```
+
+```json 400 Bad Request
+{
+  "error": {
+    "code": "INVALID_PERIOD",
+    "message": "Invalid period parameter",
+    "details": {
+      "allowed_values": ["7d", "30d", "90d", "1y", "custom"]
+    }
+  }
+}
+```
+
+</ResponseExample>
+
+<Tip>
+  **Performance Optimization**: For large date ranges, consider using the
+  `recipe_id` or `chef_id` filters to reduce response size and improve query
+  performance.
+</Tip>

@@ -32,7 +32,7 @@
                   {
                     "group": "Documentation Architecture",
                     "icon": "layers",
-                    "pages": ["v2/task1"]
+                    "pages": ["v2/task1", "v2/task2"]
                   }
                 ]
               },
@@ -65,7 +65,27 @@
                   {
                     "group": "API reference",
                     "icon": "code",
-                    "pages": ["v2/api-reference"]
+                    "pages": ["v2/api/introduction"]
+                  },
+                  {
+                    "group": "Inventory",
+                    "icon": "boxes",
+                    "pages": ["v2/api/inventory/get-all-ingredients", "v2/api/inventory/add-new-ingredient", "v2/api/inventory/update-ingredient-stock"]
+                  },
+                  {
+                    "group": "Recipes",
+                    "icon": "book-open",
+                    "pages": ["v2/api/recipe/get-all-recipes", "v2/api/recipe/create-new-recipe", "v2/api/recipe/update-recipe"]
+                  },
+                  {
+                    "group": "Production",
+                    "icon": "factory",
+                    "pages": ["v2/api/product-tracking/get-production-history", "v2/api/product-tracking/start-production-batch", "v2/api/product-tracking/complete-production-batch"]
+                  },
+                  {
+                    "group": "Analytics",
+                    "icon": "chart-line",
+                    "pages": ["v2/api/analytics/get-inventory-analytics", "v2/api/analytics/get-production-analytics"]
                   }
                 ]
               },
@@ -104,7 +124,7 @@
                   {
                     "group": "Documentation Architecture",
                     "icon": "layers",
-                    "pages": ["v2/task1"]
+                    "pages": ["v2/task1", "v2/task2"]
                   }
                 ]
               },
@@ -177,7 +197,7 @@
                   {
                     "group": "Documentation Architecture",
                     "icon": "layers",
-                    "pages": ["v2/task1"]
+                    "pages": ["v2/task1", "v2/task2"]
                   }
                 ]
               },
@@ -250,7 +270,7 @@
                   {
                     "group": "Documentation Architecture",
                     "icon": "layers",
-                    "pages": ["v2/task1"]
+                    "pages": ["v2/task1", "v2/task2"]
                   }
                 ]
               },

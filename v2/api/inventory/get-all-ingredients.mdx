@@ -1,0 +1,184 @@
+---
+title: 'List Ingredients'
+api: 'GET /ingredients'
+description: 'Retrieve all ingredients in your inventory'
+---
+
+Retrieve a paginated list of all ingredients in your inventory with optional filtering by category.
+
+## Query Parameters
+
+<ParamField query="page" type="integer" default="1">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="50">
+  Number of items per page (max: 100)
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by category: `vegetables`, `spices`, `liquids`, `preservatives`
+</ParamField>
+
+<ParamField query="low_stock" type="boolean">
+  Only return ingredients below their stock threshold
+</ParamField>
+
+## Response
+
+<ResponseField name="data" type="array">
+  Array of ingredient objects
+  <Expandable title="Ingredient Object">
+    <ResponseField name="id" type="string">
+      Unique ingredient identifier
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Ingredient display name
+    </ResponseField>
+
+    <ResponseField name="category" type="string">
+      Category classification
+    </ResponseField>
+
+    <ResponseField name="current_stock" type="number">
+      Current stock quantity
+    </ResponseField>
+
+    <ResponseField name="unit" type="string">
+      Unit of measurement
+    </ResponseField>
+
+    <ResponseField name="supplier" type="string">
+      Supplier name or identifier
+    </ResponseField>
+
+    <ResponseField name="last_updated" type="string">
+      ISO 8601 timestamp of last update
+    </ResponseField>
+
+    <ResponseField name="expiry_date" type="string">
+      ISO 8601 timestamp of expiry date
+    </ResponseField>
+
+    <ResponseField name="quality_score" type="number">
+      Quality rating (0-10 scale)
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+  <Expandable title="Pagination Object">
+    <ResponseField name="page" type="integer">
+      Current page number
+    </ResponseField>
+
+    <ResponseField name="per_page" type="integer">
+      Items per page
+    </ResponseField>
+
+    <ResponseField name="total" type="integer">
+      Total number of ingredients
+    </ResponseField>
+
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl https://api.salsaasaservice.com/v2/ingredients?category=vegetables \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  'https://api.salsaasaservice.com/v2/ingredients?category=vegetables',
+  {
+    headers: {
+      Authorization: 'Bearer YOUR_API_KEY',
+    },
+  },
+);
+
+const ingredients = await response.json();
+```
+
+```python Python
+import requests
+
+headers = {'Authorization': 'Bearer YOUR_API_KEY'}
+params = {'category': 'vegetables'}
+
+response = requests.get(
+    'https://api.salsaasaservice.com/v2/ingredients',
+    headers=headers,
+    params=params
+)
+
+ingredients = response.json()
+```
+
+```php PHP
+<?php
+$ch = curl_init('https://api.salsaasaservice.com/v2/ingredients?category=vegetables');
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Authorization: Bearer YOUR_API_KEY'
+]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+$ingredients = json_decode($response, true);
+?>
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 Success
+{
+  "data": [
+    {
+      "id": "ing_123",
+      "name": "Roma Tomatoes",
+      "category": "vegetables",
+      "current_stock": 25.5,
+      "unit": "lbs",
+      "supplier": "Fresh Farms Co.",
+      "last_updated": "2024-01-15T10:30:00Z",
+      "expiry_date": "2024-01-20T00:00:00Z",
+      "quality_score": 8.5
+    },
+    {
+      "id": "ing_124",
+      "name": "Jalapeño Peppers",
+      "category": "vegetables",
+      "current_stock": 12.0,
+      "unit": "lbs",
+      "supplier": "Spice Garden",
+      "last_updated": "2024-01-15T09:00:00Z",
+      "expiry_date": "2024-01-22T00:00:00Z",
+      "quality_score": 9.2
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 50,
+    "total": 2
+  }
+}
+```
+
+```json 401 Unauthorized
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Invalid or missing API key"
+  }
+}
+```
+
+</ResponseExample>
